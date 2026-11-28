@@ -18,5 +18,10 @@ public class Duplex extends UnidadesInmobiliarias{
         double valorTotalTerraza = (precioBaseM2*0.5)*areaLibreM2;
         return precioBaseM2*areaTechadaM2+valorTotalTerraza;
     }
+
+    @Override
+    public String getTipo() {
+        return "duplex";
+    }
     
 }

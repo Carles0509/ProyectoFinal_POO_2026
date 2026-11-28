@@ -26,5 +26,10 @@ public class Penthouse extends UnidadesInmobiliarias{
         
         return precioBaseM2*(areaLibreM2+areaTechadaM2)+recargoVista+recargoAzotea;
     }
+
+    @Override
+    public String getTipo() {
+        return "penthouse";
+    }
     
 }

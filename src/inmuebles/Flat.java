@@ -21,5 +21,10 @@ public class Flat extends UnidadesInmobiliarias{
         }
         return (precioBaseM2*(areaTechadaM2+areaLibreM2));
     }
+
+    @Override
+    public String getTipo() {
+        return "flat";
+    }
     
 }
