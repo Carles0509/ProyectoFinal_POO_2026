@@ -12,5 +12,15 @@ public class Conyugue {
     protected String dni;
     protected String nombres;
     protected String apellidos;
+    protected String telefono;
+    protected String correo;
+
+    public Conyugue(String dni, String nombres, String apellidos, String telefono, String correo) {
+        this.dni = dni;
+        this.nombres = nombres;
+        this.apellidos = apellidos;
+        this.telefono = telefono;
+        this.correo = correo;
+    }
     
 }
