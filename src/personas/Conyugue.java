@@ -22,5 +22,11 @@ public class Conyugue {
         this.telefono = telefono;
         this.correo = correo;
     }
+
+    public String getDni() { return dni; }
+    public String getNombres() { return nombres; }
+    public String getApellidos() { return apellidos; }
+    public String getTelefono() { return telefono; }
+    public String getCorreo() { return correo; }
     
 }
