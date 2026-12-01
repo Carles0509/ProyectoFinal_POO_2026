@@ -10,6 +10,7 @@ import personas.ClienteContado;
 import personas.ClienteCreditoHipotecario;
 import personas.ClienteCreditoMivivienda;
 import personas.Conyugue;
+import personas.Empleado;
 import ventas.Adicional;
 import ventas.Paquete;
 
@@ -26,6 +27,8 @@ public class Sistema {
     public static GestorClientes clientes = new GestorClientes();
     public static GestorAdicionales adicionales = new GestorAdicionales();
     public static GestorVentas ventas = new GestorVentas();
+
+    public static Empleado usuarioActual;
 
     private static boolean datosCargados = false;
 
