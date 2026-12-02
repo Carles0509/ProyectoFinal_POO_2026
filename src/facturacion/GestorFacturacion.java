@@ -11,10 +11,13 @@ import ventas.Venta;
  * @author aestradaeew
  */
 public class GestorFacturacion {
-    public static final double MONTO_SEPARACION = 1500;
-    public static final double TASA_MORATORIA_MENSUAL = 0.01;
-    public static final int CUOTAS_PARA_MOROSIDAD = 3;
-    public static final int DIAS_SEPARACION = 15;
+    private double montoSeparacion;
+    private double tasaMoratoriaMensual;
+    private int cuotasParaMorosidad;
+    private int diasSeparacion;
+    private String pagoSeparacion;
+    private String pagoCuota;
+    private String pagoSaldo;
 
     private Comprobante[] comprobantes;
     private int cantidad;
@@ -23,6 +26,13 @@ public class GestorFacturacion {
     private Comprobante ultimoComprobante;
 
     public GestorFacturacion() {
+        montoSeparacion = 1500;
+        tasaMoratoriaMensual = 0.01;
+        cuotasParaMorosidad = 3;
+        diasSeparacion = 15;
+        pagoSeparacion = "Separación";
+        pagoCuota = "Cuota";
+        pagoSaldo = "Saldo final";
         comprobantes = new Comprobante[2000];
         cantidad = 0;
         siguienteBoleta = 1;
@@ -33,13 +43,35 @@ public class GestorFacturacion {
     public Comprobante obtener(int i) { return comprobantes[i]; }
     public int getCantidad() { return cantidad; }
     public Comprobante getUltimoComprobante() { return ultimoComprobante; }
+    public double getMontoSeparacion() { return montoSeparacion; }
+    public double getTasaMoratoriaMensual() { return tasaMoratoriaMensual; }
+    public int getCuotasParaMorosidad() { return cuotasParaMorosidad; }
+    public int getDiasSeparacion() { return diasSeparacion; }
 
     private String validarComprobante(String tipo, String ruc, String razonSocial) {
         if (cantidad >= comprobantes.length) {
             return "No hay espacio para más comprobantes";
         }
         if (tipo.equals("Factura")) {
-            return Factura.validarDatos(ruc, razonSocial);
+            return validarDatosFactura(ruc, razonSocial);
+        }
+        return "";
+    }
+
+    private String validarDatosFactura(String ruc, String razonSocial) {
+        if (ruc == null || ruc.length() != 11) {
+            return "Para emitir Factura el RUC debe tener 11 dígitos";
+        }
+        for (int i = 0; i < ruc.length(); i++) {
+            if (ruc.charAt(i) < '0' || ruc.charAt(i) > '9') {
+                return "El RUC solo debe contener números";
+            }
+        }
+        if (!ruc.startsWith("10") && !ruc.startsWith("20")) {
+            return "El RUC debe empezar con 10 o 20";
+        }
+        if (razonSocial == null || razonSocial.trim().isEmpty()) {
+            return "Para emitir Factura debe ingresar la razón social";
         }
         return "";
     }
@@ -70,11 +102,11 @@ public class GestorFacturacion {
     }
 
     public boolean separacionPagada(Venta v) {
-        return tienePago(v, Comprobante.PAGO_SEPARACION);
+        return tienePago(v, pagoSeparacion);
     }
 
     public boolean saldoFinalPagado(Venta v) {
-        return tienePago(v, Comprobante.PAGO_SALDO);
+        return tienePago(v, pagoSaldo);
     }
 
     private boolean contratoActivo(Venta v) {
@@ -91,8 +123,8 @@ public class GestorFacturacion {
         }
         String error = validarComprobante(tipo, ruc, razonSocial);
         if (!error.isEmpty()) return error;
-        emitir(v, fecha, Comprobante.PAGO_SEPARACION, "Pago de separación (válida por " + DIAS_SEPARACION + " días)",
-                MONTO_SEPARACION, 0, tipo, ruc, razonSocial);
+        emitir(v, fecha, pagoSeparacion, "Pago de separación (válida por " + diasSeparacion + " días)",
+                montoSeparacion, 0, tipo, ruc, razonSocial);
         v.getUnidad().setEstado("Separada");
         return "";
     }
@@ -105,7 +137,7 @@ public class GestorFacturacion {
         if (!separacionPagada(v)) {
             return "Primero debe registrar el pago de la separación";
         }
-        LocalDate limite = v.getFechaRegistro().plusDays(DIAS_SEPARACION);
+        LocalDate limite = v.getFechaRegistro().plusDays(diasSeparacion);
         if (fecha.isAfter(limite)) {
             return "La separación venció el " + limite + "; la venta debe pasar a Desistida";
         }
@@ -113,7 +145,7 @@ public class GestorFacturacion {
         if (!error.isEmpty()) return error;
         Cuota primera = siguienteCuotaPendiente(v);
         if (primera == null) return "La venta no tiene cronograma de pagos";
-        emitir(v, fecha, Comprobante.PAGO_CUOTA, "Firma de contrato - cuota inicial N° 1 de " + v.getNumeroCuotas(),
+        emitir(v, fecha, pagoCuota, "Firma de contrato - cuota inicial N° 1 de " + v.getNumeroCuotas(),
                 primera.getMonto(), 0, tipo, ruc, razonSocial);
         primera.setPagada(true);
         v.cambiarEstado("Contrato Firmado");
@@ -135,14 +167,14 @@ public class GestorFacturacion {
         if (interes > 0) {
             concepto += " (" + diasAtraso(c, fecha) + " días de atraso)";
         }
-        emitir(v, fecha, Comprobante.PAGO_CUOTA, concepto, c.getMonto(), interes, tipo, ruc, razonSocial);
+        emitir(v, fecha, pagoCuota, concepto, c.getMonto(), interes, tipo, ruc, razonSocial);
         c.setPagada(true);
         revisarMorosidad(v, fecha);
         return "";
     }
 
     public double montoSaldoFinal(Venta v) {
-        double monto = v.getSaldoFinal() - MONTO_SEPARACION;
+        double monto = v.getSaldoFinal() - montoSeparacion;
         return monto < 0.01 ? 0 : monto;
     }
 
@@ -164,7 +196,7 @@ public class GestorFacturacion {
         } else {
             concepto = "Desembolso del banco (" + v.getCliente().getModalidad() + ")";
         }
-        emitir(v, fecha, Comprobante.PAGO_SALDO, concepto, monto, 0, tipo, ruc, razonSocial);
+        emitir(v, fecha, pagoSaldo, concepto, monto, 0, tipo, ruc, razonSocial);
         return "";
     }
 
@@ -185,7 +217,7 @@ public class GestorFacturacion {
     }
 
     public double calcularInteres(Cuota c, LocalDate fecha) {
-        return c.getMonto() * TASA_MORATORIA_MENSUAL * diasAtraso(c, fecha) / 30.0;
+        return c.getMonto() * tasaMoratoriaMensual * diasAtraso(c, fecha) / 30.0;
     }
 
     public String estadoCuota(Cuota c, LocalDate fecha) {
@@ -274,9 +306,9 @@ public class GestorFacturacion {
 
     private void revisarMorosidad(Venta v, LocalDate fecha) {
         int vencidas = contarCuotasVencidas(v, fecha);
-        if (v.getEstado().equals("Contrato Firmado") && vencidas >= CUOTAS_PARA_MOROSIDAD) {
+        if (v.getEstado().equals("Contrato Firmado") && vencidas >= cuotasParaMorosidad) {
             v.cambiarEstado("En Morosidad");
-        } else if (v.getEstado().equals("En Morosidad") && vencidas < CUOTAS_PARA_MOROSIDAD) {
+        } else if (v.getEstado().equals("En Morosidad") && vencidas < cuotasParaMorosidad) {
             v.cambiarEstado("Contrato Firmado");
         }
     }

@@ -21,24 +21,6 @@ public class Factura extends Comprobante {
     public String getRuc() { return ruc; }
     public String getRazonSocial() { return razonSocial; }
 
-    public static String validarDatos(String ruc, String razonSocial) {
-        if (ruc == null || ruc.length() != 11) {
-            return "Para emitir Factura el RUC debe tener 11 dígitos";
-        }
-        for (int i = 0; i < ruc.length(); i++) {
-            if (ruc.charAt(i) < '0' || ruc.charAt(i) > '9') {
-                return "El RUC solo debe contener números";
-            }
-        }
-        if (!ruc.startsWith("10") && !ruc.startsWith("20")) {
-            return "El RUC debe empezar con 10 o 20";
-        }
-        if (razonSocial == null || razonSocial.trim().isEmpty()) {
-            return "Para emitir Factura debe ingresar la razón social";
-        }
-        return "";
-    }
-
     @Override
     public String getTipo() {
         return "Factura";

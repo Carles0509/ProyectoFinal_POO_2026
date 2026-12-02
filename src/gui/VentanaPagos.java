@@ -62,8 +62,8 @@ public class VentanaPagos extends VentanaBase {
         form.add(cboTipo);
         form.add(new JLabel("RUC:"));
         form.add(txtRuc);
-        form.add(new JLabel("Separación: S/ " + String.format("%,.2f", GestorFacturacion.MONTO_SEPARACION)
-                + "  |  Mora: " + (GestorFacturacion.TASA_MORATORIA_MENSUAL * 100) + "% mensual"));
+        form.add(new JLabel("Separación: S/ " + String.format("%,.2f", facturacion.getMontoSeparacion())
+                + "  |  Mora: " + (facturacion.getTasaMoratoriaMensual() * 100) + "% mensual"));
         form.add(new JLabel(""));
         form.add(new JLabel("Razón social:"));
         form.add(txtRazonSocial);
