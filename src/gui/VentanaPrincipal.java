@@ -83,6 +83,14 @@ public class VentanaPrincipal extends VentanaBase {
             new VentanaClientes(sistema).setVisible(true);
         } else if (modulo.equals("ventas")) {
             new VentanaVentas(sistema).setVisible(true);
+        } else if (modulo.equals("pagos")) {
+            new VentanaPagos(sistema).setVisible(true);
+        } else if (modulo.equals("avance_obra")) {
+            new VentanaAvanceObra(sistema).setVisible(true);
+        } else if (modulo.equals("vista_torre_piso")) {
+            new VistaTorrePiso(sistema).setVisible(true);
+        } else if (modulo.equals("reportes")) {
+            new VentanaReportes(sistema).setVisible(true);
         } else {
             mostrarMensaje("Este módulo todavía está en desarrollo");
         }

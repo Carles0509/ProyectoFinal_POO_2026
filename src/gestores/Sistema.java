@@ -1,10 +1,12 @@
 package gestores;
 
+import facturacion.GestorFacturacion;
 import inmuebles.Duplex;
 import inmuebles.Flat;
 import inmuebles.Penthouse;
 import inmuebles.Proyecto;
 import java.time.LocalDate;
+import obra.GestorObra;
 import personas.Administrador;
 import personas.AsesorInmobiliario;
 import personas.ClienteContado;
@@ -33,6 +35,8 @@ public class Sistema {
     private GestorClientes clientes;
     private GestorAdicionales adicionales;
     private GestorVentas ventas;
+    private GestorFacturacion facturacion;
+    private GestorObra obra;
     private Empleado usuarioActual;
     private boolean datosCargados;
 
@@ -48,6 +52,8 @@ public class Sistema {
         clientes = new GestorClientes();
         adicionales = new GestorAdicionales();
         ventas = new GestorVentas();
+        facturacion = new GestorFacturacion();
+        obra = new GestorObra();
         usuarioActual = null;
         datosCargados = false;
     }
@@ -57,6 +63,8 @@ public class Sistema {
     public GestorClientes getClientes() { return clientes; }
     public GestorAdicionales getAdicionales() { return adicionales; }
     public GestorVentas getVentas() { return ventas; }
+    public GestorFacturacion getFacturacion() { return facturacion; }
+    public GestorObra getObra() { return obra; }
     public Empleado getUsuarioActual() { return usuarioActual; }
     public void setUsuarioActual(Empleado usuarioActual) { this.usuarioActual = usuarioActual; }
 
@@ -102,5 +110,12 @@ public class Sistema {
         Paquete full = new Paquete("PK01", "Pack Full Equipado", 55000);
         full.agregarAdicional(new Adicional[]{est, dep, coc});
         adicionales.agregarPaquete(full);
+
+        IngenieroResidente ingeniero = (IngenieroResidente) empleados.buscarPorUsuario("ingeniero");
+        for (int i = 0; i < 4; i++) {
+            obra.registrarAvance(ingeniero, "P01", "A", i, 100);
+        }
+        obra.registrarAvance(ingeniero, "P01", "B", 0, 80);
+        obra.registrarAvance(ingeniero, "P01", "B", 1, 40);
     }
 }
