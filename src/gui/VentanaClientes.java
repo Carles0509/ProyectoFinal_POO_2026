@@ -1,19 +1,6 @@
 package gui;
 
 import gestores.Sistema;
-import java.awt.BorderLayout;
-import java.awt.FlowLayout;
-import java.awt.GridLayout;
-import java.awt.event.MouseAdapter;
-import java.awt.event.MouseEvent;
-import javax.swing.BorderFactory;
-import javax.swing.JButton;
-import javax.swing.JComboBox;
-import javax.swing.JLabel;
-import javax.swing.JPanel;
-import javax.swing.JScrollPane;
-import javax.swing.JTable;
-import javax.swing.JTextField;
 import javax.swing.table.DefaultTableModel;
 import personas.Cliente;
 import personas.ClienteContado;
@@ -26,99 +13,243 @@ import personas.Conyugue;
  * @author Luciano
  */
 public class VentanaClientes extends VentanaBase {
-    private JTextField txtDni = new JTextField(12);
-    private JTextField txtNombres = new JTextField(12);
-    private JTextField txtApellidos = new JTextField(12);
-    private JComboBox<String> cboEstadoCivil = new JComboBox<>(new String[]{"Soltero", "Casado", "Conviviente", "Divorciado", "Viudo"});
-    private JTextField txtTelefono = new JTextField(12);
-    private JTextField txtCorreo = new JTextField(12);
-    private JTextField txtIngreso = new JTextField(12);
-    private JComboBox<String> cboModalidad = new JComboBox<>(new String[]{"Contado", "Crédito Hipotecario", "Crédito Mivivienda"});
-
-    private JTextField txtDniConyuge = new JTextField(12);
-    private JTextField txtNombresConyuge = new JTextField(12);
-    private JTextField txtApellidosConyuge = new JTextField(12);
-    private JTextField txtTelefonoConyuge = new JTextField(12);
-    private JTextField txtCorreoConyuge = new JTextField(12);
-
-    private JButton btnRegistrar = new JButton("Registrar");
-    private JButton btnModificar = new JButton("Modificar");
-    private JButton btnEliminar = new JButton("Eliminar");
-    private JButton btnLimpiar = new JButton("Limpiar");
-
     private DefaultTableModel modelo;
-    private JTable tabla;
     private String dniSeleccionado = null;
 
     public VentanaClientes(Sistema sistema) {
         super("Gestión de Clientes", 1000, 600, sistema);
-
-        JPanel datos = new JPanel(new GridLayout(8, 2, 5, 5));
-        datos.setBorder(BorderFactory.createTitledBorder("Datos del cliente"));
-        datos.add(new JLabel("DNI:"));
-        datos.add(txtDni);
-        datos.add(new JLabel("Nombres:"));
-        datos.add(txtNombres);
-        datos.add(new JLabel("Apellidos:"));
-        datos.add(txtApellidos);
-        datos.add(new JLabel("Estado civil:"));
-        datos.add(cboEstadoCivil);
-        datos.add(new JLabel("Teléfono:"));
-        datos.add(txtTelefono);
-        datos.add(new JLabel("Correo:"));
-        datos.add(txtCorreo);
-        datos.add(new JLabel("Ingreso mensual familiar (S/):"));
-        datos.add(txtIngreso);
-        datos.add(new JLabel("Modalidad de compra:"));
-        datos.add(cboModalidad);
-
-        JPanel conyuge = new JPanel(new GridLayout(8, 2, 5, 5));
-        conyuge.setBorder(BorderFactory.createTitledBorder("Datos del cónyuge"));
-        conyuge.add(new JLabel("DNI:"));
-        conyuge.add(txtDniConyuge);
-        conyuge.add(new JLabel("Nombres:"));
-        conyuge.add(txtNombresConyuge);
-        conyuge.add(new JLabel("Apellidos:"));
-        conyuge.add(txtApellidosConyuge);
-        conyuge.add(new JLabel("Teléfono:"));
-        conyuge.add(txtTelefonoConyuge);
-        conyuge.add(new JLabel("Correo:"));
-        conyuge.add(txtCorreoConyuge);
-
-        JPanel formulario = new JPanel(new GridLayout(1, 2, 10, 10));
-        formulario.add(datos);
-        formulario.add(conyuge);
-
-        JPanel botones = new JPanel(new FlowLayout());
-        botones.add(btnRegistrar);
-        botones.add(btnModificar);
-        botones.add(btnEliminar);
-        botones.add(btnLimpiar);
-
-        JPanel norte = new JPanel(new BorderLayout());
-        norte.add(formulario, BorderLayout.CENTER);
-        norte.add(botones, BorderLayout.SOUTH);
-        add(norte, BorderLayout.NORTH);
-
-        modelo = new DefaultTableModel(new String[]{"DNI", "Nombres", "Apellidos", "Estado civil", "Cónyuge", "Teléfono", "Correo", "Ingreso", "Modalidad"}, 0);
-        tabla = new JTable(modelo);
-        add(new JScrollPane(tabla), BorderLayout.CENTER);
-
-        cboEstadoCivil.addActionListener(e -> activarConyuge());
-        btnRegistrar.addActionListener(e -> registrar());
-        btnModificar.addActionListener(e -> modificar());
-        btnEliminar.addActionListener(e -> eliminar());
-        btnLimpiar.addActionListener(e -> limpiar());
-        tabla.addMouseListener(new MouseAdapter() {
-            @Override
-            public void mouseClicked(MouseEvent e) {
-                seleccionarFila();
-            }
-        });
-
+        initComponents();
+        modelo = (DefaultTableModel) tabla.getModel();
         activarConyuge();
         actualizarTabla();
     }
+
+    @SuppressWarnings("unchecked")
+    // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
+    private void initComponents() {
+
+        jLabel1 = new javax.swing.JLabel();
+        jLabel2 = new javax.swing.JLabel();
+        txtDni = new javax.swing.JTextField();
+        jLabel3 = new javax.swing.JLabel();
+        txtNombres = new javax.swing.JTextField();
+        jLabel4 = new javax.swing.JLabel();
+        txtApellidos = new javax.swing.JTextField();
+        jLabel5 = new javax.swing.JLabel();
+        cboEstadoCivil = new javax.swing.JComboBox<>();
+        jLabel6 = new javax.swing.JLabel();
+        txtTelefono = new javax.swing.JTextField();
+        jLabel7 = new javax.swing.JLabel();
+        txtCorreo = new javax.swing.JTextField();
+        jLabel8 = new javax.swing.JLabel();
+        txtIngreso = new javax.swing.JTextField();
+        jLabel9 = new javax.swing.JLabel();
+        cboModalidad = new javax.swing.JComboBox<>();
+        jLabel10 = new javax.swing.JLabel();
+        jLabel11 = new javax.swing.JLabel();
+        txtDniConyuge = new javax.swing.JTextField();
+        jLabel12 = new javax.swing.JLabel();
+        txtNombresConyuge = new javax.swing.JTextField();
+        jLabel13 = new javax.swing.JLabel();
+        txtApellidosConyuge = new javax.swing.JTextField();
+        jLabel14 = new javax.swing.JLabel();
+        txtTelefonoConyuge = new javax.swing.JTextField();
+        jLabel15 = new javax.swing.JLabel();
+        txtCorreoConyuge = new javax.swing.JTextField();
+        btnRegistrar = new javax.swing.JButton();
+        btnModificar = new javax.swing.JButton();
+        btnEliminar = new javax.swing.JButton();
+        btnLimpiar = new javax.swing.JButton();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        tabla = new javax.swing.JTable();
+
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        getContentPane().setLayout(null);
+
+        jLabel1.setText("DATOS DEL CLIENTE");
+
+        getContentPane().add(jLabel1);
+        jLabel1.setBounds(20, 10, 300, 20);
+        jLabel2.setText("DNI:");
+
+        getContentPane().add(jLabel2);
+        jLabel2.setBounds(20, 40, 175, 25);
+
+        getContentPane().add(txtDni);
+        txtDni.setBounds(200, 40, 220, 25);
+        jLabel3.setText("Nombres:");
+
+        getContentPane().add(jLabel3);
+        jLabel3.setBounds(20, 70, 175, 25);
+
+        getContentPane().add(txtNombres);
+        txtNombres.setBounds(200, 70, 220, 25);
+        jLabel4.setText("Apellidos:");
+
+        getContentPane().add(jLabel4);
+        jLabel4.setBounds(20, 100, 175, 25);
+
+        getContentPane().add(txtApellidos);
+        txtApellidos.setBounds(200, 100, 220, 25);
+        jLabel5.setText("Estado civil:");
+
+        getContentPane().add(jLabel5);
+        jLabel5.setBounds(20, 130, 175, 25);
+        cboEstadoCivil.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Soltero", "Casado", "Conviviente", "Divorciado", "Viudo" }));
+        cboEstadoCivil.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                cboEstadoCivilActionPerformed(evt);
+            }
+        });
+
+        getContentPane().add(cboEstadoCivil);
+        cboEstadoCivil.setBounds(200, 130, 220, 25);
+        jLabel6.setText("Teléfono:");
+
+        getContentPane().add(jLabel6);
+        jLabel6.setBounds(20, 160, 175, 25);
+
+        getContentPane().add(txtTelefono);
+        txtTelefono.setBounds(200, 160, 220, 25);
+        jLabel7.setText("Correo:");
+
+        getContentPane().add(jLabel7);
+        jLabel7.setBounds(20, 190, 175, 25);
+
+        getContentPane().add(txtCorreo);
+        txtCorreo.setBounds(200, 190, 220, 25);
+        jLabel8.setText("Ingreso mensual familiar (S/):");
+
+        getContentPane().add(jLabel8);
+        jLabel8.setBounds(20, 220, 175, 25);
+
+        getContentPane().add(txtIngreso);
+        txtIngreso.setBounds(200, 220, 220, 25);
+        jLabel9.setText("Modalidad de compra:");
+
+        getContentPane().add(jLabel9);
+        jLabel9.setBounds(20, 250, 175, 25);
+        cboModalidad.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Contado", "Crédito Hipotecario", "Crédito Mivivienda" }));
+
+        getContentPane().add(cboModalidad);
+        cboModalidad.setBounds(200, 250, 220, 25);
+        jLabel10.setText("DATOS DEL CÓNYUGE");
+
+        getContentPane().add(jLabel10);
+        jLabel10.setBounds(480, 10, 300, 20);
+        jLabel11.setText("DNI:");
+
+        getContentPane().add(jLabel11);
+        jLabel11.setBounds(480, 40, 110, 25);
+
+        getContentPane().add(txtDniConyuge);
+        txtDniConyuge.setBounds(600, 40, 220, 25);
+        jLabel12.setText("Nombres:");
+
+        getContentPane().add(jLabel12);
+        jLabel12.setBounds(480, 70, 110, 25);
+
+        getContentPane().add(txtNombresConyuge);
+        txtNombresConyuge.setBounds(600, 70, 220, 25);
+        jLabel13.setText("Apellidos:");
+
+        getContentPane().add(jLabel13);
+        jLabel13.setBounds(480, 100, 110, 25);
+
+        getContentPane().add(txtApellidosConyuge);
+        txtApellidosConyuge.setBounds(600, 100, 220, 25);
+        jLabel14.setText("Teléfono:");
+
+        getContentPane().add(jLabel14);
+        jLabel14.setBounds(480, 130, 110, 25);
+
+        getContentPane().add(txtTelefonoConyuge);
+        txtTelefonoConyuge.setBounds(600, 130, 220, 25);
+        jLabel15.setText("Correo:");
+
+        getContentPane().add(jLabel15);
+        jLabel15.setBounds(480, 160, 110, 25);
+
+        getContentPane().add(txtCorreoConyuge);
+        txtCorreoConyuge.setBounds(600, 160, 220, 25);
+        btnRegistrar.setText("Registrar");
+        btnRegistrar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnRegistrarActionPerformed(evt);
+            }
+        });
+
+        getContentPane().add(btnRegistrar);
+        btnRegistrar.setBounds(250, 290, 100, 28);
+        btnModificar.setText("Modificar");
+        btnModificar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnModificarActionPerformed(evt);
+            }
+        });
+
+        getContentPane().add(btnModificar);
+        btnModificar.setBounds(360, 290, 100, 28);
+        btnEliminar.setText("Eliminar");
+        btnEliminar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnEliminarActionPerformed(evt);
+            }
+        });
+
+        getContentPane().add(btnEliminar);
+        btnEliminar.setBounds(470, 290, 100, 28);
+        btnLimpiar.setText("Limpiar");
+        btnLimpiar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnLimpiarActionPerformed(evt);
+            }
+        });
+
+        getContentPane().add(btnLimpiar);
+        btnLimpiar.setBounds(580, 290, 100, 28);
+        tabla.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+
+            },
+            new String [] {
+                "DNI", "Nombres", "Apellidos", "Estado civil", "Cónyuge", "Teléfono", "Correo", "Ingreso", "Modalidad"
+            }
+        ));
+        tabla.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                tablaMouseClicked(evt);
+            }
+        });
+        jScrollPane1.setViewportView(tabla);
+
+        getContentPane().add(jScrollPane1);
+        jScrollPane1.setBounds(20, 330, 945, 220);
+    }// </editor-fold>//GEN-END:initComponents
+
+    private void cboEstadoCivilActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cboEstadoCivilActionPerformed
+        activarConyuge();
+    }//GEN-LAST:event_cboEstadoCivilActionPerformed
+
+    private void btnRegistrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRegistrarActionPerformed
+        registrar();
+    }//GEN-LAST:event_btnRegistrarActionPerformed
+
+    private void btnModificarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnModificarActionPerformed
+        modificar();
+    }//GEN-LAST:event_btnModificarActionPerformed
+
+    private void btnEliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEliminarActionPerformed
+        eliminar();
+    }//GEN-LAST:event_btnEliminarActionPerformed
+
+    private void btnLimpiarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLimpiarActionPerformed
+        limpiar();
+    }//GEN-LAST:event_btnLimpiarActionPerformed
+
+    private void tablaMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tablaMouseClicked
+        seleccionarFila();
+    }//GEN-LAST:event_tablaMouseClicked
 
     private boolean tieneConyuge() {
         String estado = (String) cboEstadoCivil.getSelectedItem();
@@ -316,4 +447,41 @@ public class VentanaClientes extends VentanaBase {
         sistema.cargarDatosPrueba();
         new VentanaClientes(sistema).setVisible(true);
     }
+
+    // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnEliminar;
+    private javax.swing.JButton btnLimpiar;
+    private javax.swing.JButton btnModificar;
+    private javax.swing.JButton btnRegistrar;
+    private javax.swing.JComboBox<String> cboEstadoCivil;
+    private javax.swing.JComboBox<String> cboModalidad;
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel10;
+    private javax.swing.JLabel jLabel11;
+    private javax.swing.JLabel jLabel12;
+    private javax.swing.JLabel jLabel13;
+    private javax.swing.JLabel jLabel14;
+    private javax.swing.JLabel jLabel15;
+    private javax.swing.JLabel jLabel2;
+    private javax.swing.JLabel jLabel3;
+    private javax.swing.JLabel jLabel4;
+    private javax.swing.JLabel jLabel5;
+    private javax.swing.JLabel jLabel6;
+    private javax.swing.JLabel jLabel7;
+    private javax.swing.JLabel jLabel8;
+    private javax.swing.JLabel jLabel9;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JTable tabla;
+    private javax.swing.JTextField txtApellidos;
+    private javax.swing.JTextField txtApellidosConyuge;
+    private javax.swing.JTextField txtCorreo;
+    private javax.swing.JTextField txtCorreoConyuge;
+    private javax.swing.JTextField txtDni;
+    private javax.swing.JTextField txtDniConyuge;
+    private javax.swing.JTextField txtIngreso;
+    private javax.swing.JTextField txtNombres;
+    private javax.swing.JTextField txtNombresConyuge;
+    private javax.swing.JTextField txtTelefono;
+    private javax.swing.JTextField txtTelefonoConyuge;
+    // End of variables declaration//GEN-END:variables
 }

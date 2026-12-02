@@ -8,12 +8,8 @@ import ventas.Venta;
  * @author aestradaeew
  */
 public abstract class Comprobante {
-    public static final double TASA_IGV = 0.18;
-    public static final double PORCENTAJE_CONSTRUCCION = 0.50;
-
-    public static final String PAGO_SEPARACION = "Separación";
-    public static final String PAGO_CUOTA = "Cuota";
-    public static final String PAGO_SALDO = "Saldo final";
+    protected final double TASA_IGV = 0.18;
+    protected final double PORCENTAJE_CONSTRUCCION = 0.50;
 
     protected int numero;
     protected LocalDate fecha;

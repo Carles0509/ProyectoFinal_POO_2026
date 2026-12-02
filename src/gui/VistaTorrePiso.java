@@ -25,10 +25,10 @@ import ventas.Venta;
  * @author aestradaeew
  */
 public class VistaTorrePiso extends VentanaBase {
-    public static final Color COLOR_DISPONIBLE = new Color(120, 200, 120);
-    public static final Color COLOR_SEPARADA = new Color(250, 210, 90);
-    public static final Color COLOR_VENDIDA = new Color(235, 110, 100);
-    public static final Color COLOR_ENTREGADA = new Color(110, 160, 230);
+    private final Color COLOR_DISPONIBLE = new Color(120, 200, 120);
+    private final Color COLOR_SEPARADA = new Color(250, 210, 90);
+    private final Color COLOR_VENDIDA = new Color(235, 110, 100);
+    private final Color COLOR_ENTREGADA = new Color(110, 160, 230);
 
     private JComboBox<Proyecto> cboProyecto = new JComboBox<>();
     private JButton btnActualizar = new JButton("Actualizar");
@@ -65,7 +65,7 @@ public class VistaTorrePiso extends VentanaBase {
         dibujar();
     }
 
-    public static Color colorDeEstado(String estado) {
+    private Color colorDeEstado(String estado) {
         if (estado.equalsIgnoreCase("Disponible")) return COLOR_DISPONIBLE;
         if (estado.equalsIgnoreCase("Separada")) return COLOR_SEPARADA;
         if (estado.equalsIgnoreCase("Vendida")) return COLOR_VENDIDA;

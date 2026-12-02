@@ -1,22 +1,7 @@
 package gui;
 
 import gestores.Sistema;
-import java.awt.BorderLayout;
-import java.awt.FlowLayout;
-import java.awt.GridLayout;
-import java.awt.event.MouseAdapter;
-import java.awt.event.MouseEvent;
-import javax.swing.BorderFactory;
 import javax.swing.DefaultListModel;
-import javax.swing.JButton;
-import javax.swing.JComboBox;
-import javax.swing.JLabel;
-import javax.swing.JList;
-import javax.swing.JPanel;
-import javax.swing.JScrollPane;
-import javax.swing.JTable;
-import javax.swing.JTextField;
-import javax.swing.ListSelectionModel;
 import javax.swing.table.DefaultTableModel;
 import ventas.Adicional;
 import ventas.Paquete;
@@ -26,133 +11,283 @@ import ventas.Paquete;
  * @author Luciano
  */
 public class VentanaAdicionales extends VentanaBase {
-    private JTextField txtCodigo = new JTextField(10);
-    private JTextField txtNombre = new JTextField(10);
-    private JTextField txtPrecio = new JTextField(10);
-    private JTextField txtCantidad = new JTextField(10);
-    private JComboBox<String> cboProyecto = new JComboBox<>();
-    private JButton btnRegistrarAd = new JButton("Registrar");
-    private JButton btnModificarAd = new JButton("Modificar");
-    private JButton btnEliminarAd = new JButton("Eliminar");
-    private JButton btnLimpiarAd = new JButton("Limpiar");
     private DefaultTableModel modeloAd;
-    private JTable tablaAd;
-
-    private JTextField txtCodigoPq = new JTextField(10);
-    private JTextField txtNombrePq = new JTextField(10);
-    private JTextField txtPrecioPq = new JTextField(10);
-    private DefaultListModel<Adicional> modeloLista = new DefaultListModel<>();
-    private JList<Adicional> lstAdicionales = new JList<>(modeloLista);
-    private JButton btnRegistrarPq = new JButton("Registrar");
-    private JButton btnModificarPq = new JButton("Modificar");
-    private JButton btnEliminarPq = new JButton("Eliminar");
-    private JButton btnLimpiarPq = new JButton("Limpiar");
     private DefaultTableModel modeloPq;
-    private JTable tablaPq;
+    private DefaultListModel<Adicional> modeloLista = new DefaultListModel<>();
 
     public VentanaAdicionales(Sistema sistema) {
         super("Gestión de Adicionales y Paquetes", 1000, 700, sistema);
-        setLayout(new GridLayout(2, 1, 10, 10));
-
-        add(crearPanelAdicionales());
-        add(crearPanelPaquetes());
-
+        initComponents();
+        modeloAd = (DefaultTableModel) tablaAd.getModel();
+        modeloPq = (DefaultTableModel) tablaPq.getModel();
+        lstAdicionales.setModel(modeloLista);
         for (int i = 0; i < sistema.getProyectos().getCantidadProyectos(); i++) {
             cboProyecto.addItem(sistema.getProyectos().obtenerProyecto(i).getCodigo());
         }
-
-        btnRegistrarAd.addActionListener(e -> registrarAdicional());
-        btnModificarAd.addActionListener(e -> modificarAdicional());
-        btnEliminarAd.addActionListener(e -> eliminarAdicional());
-        btnLimpiarAd.addActionListener(e -> limpiarAdicional());
-        btnRegistrarPq.addActionListener(e -> registrarPaquete());
-        btnModificarPq.addActionListener(e -> modificarPaquete());
-        btnEliminarPq.addActionListener(e -> eliminarPaquete());
-        btnLimpiarPq.addActionListener(e -> limpiarPaquete());
-
-        tablaAd.addMouseListener(new MouseAdapter() {
-            @Override
-            public void mouseClicked(MouseEvent e) {
-                seleccionarAdicional();
-            }
-        });
-        tablaPq.addMouseListener(new MouseAdapter() {
-            @Override
-            public void mouseClicked(MouseEvent e) {
-                seleccionarPaquete();
-            }
-        });
-
         actualizarAdicionales();
         actualizarPaquetes();
     }
 
-    private JPanel crearPanelAdicionales() {
-        JPanel form = new JPanel(new GridLayout(5, 2, 5, 5));
-        form.add(new JLabel("Código:"));
-        form.add(txtCodigo);
-        form.add(new JLabel("Nombre:"));
-        form.add(txtNombre);
-        form.add(new JLabel("Precio (S/):"));
-        form.add(txtPrecio);
-        form.add(new JLabel("Cantidad disponible:"));
-        form.add(txtCantidad);
-        form.add(new JLabel("Proyecto:"));
-        form.add(cboProyecto);
+    @SuppressWarnings("unchecked")
+    // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
+    private void initComponents() {
 
-        JPanel botones = new JPanel(new FlowLayout());
-        botones.add(btnRegistrarAd);
-        botones.add(btnModificarAd);
-        botones.add(btnEliminarAd);
-        botones.add(btnLimpiarAd);
+        jLabel1 = new javax.swing.JLabel();
+        jLabel2 = new javax.swing.JLabel();
+        txtCodigo = new javax.swing.JTextField();
+        jLabel3 = new javax.swing.JLabel();
+        txtNombre = new javax.swing.JTextField();
+        jLabel4 = new javax.swing.JLabel();
+        txtPrecio = new javax.swing.JTextField();
+        jLabel5 = new javax.swing.JLabel();
+        txtCantidad = new javax.swing.JTextField();
+        jLabel6 = new javax.swing.JLabel();
+        cboProyecto = new javax.swing.JComboBox<>();
+        btnRegistrarAd = new javax.swing.JButton();
+        btnModificarAd = new javax.swing.JButton();
+        btnEliminarAd = new javax.swing.JButton();
+        btnLimpiarAd = new javax.swing.JButton();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        tablaAd = new javax.swing.JTable();
+        jLabel7 = new javax.swing.JLabel();
+        jLabel8 = new javax.swing.JLabel();
+        txtCodigoPq = new javax.swing.JTextField();
+        jLabel9 = new javax.swing.JLabel();
+        txtNombrePq = new javax.swing.JTextField();
+        jLabel10 = new javax.swing.JLabel();
+        txtPrecioPq = new javax.swing.JTextField();
+        jLabel11 = new javax.swing.JLabel();
+        jScrollPane2 = new javax.swing.JScrollPane();
+        lstAdicionales = new javax.swing.JList<>();
+        btnRegistrarPq = new javax.swing.JButton();
+        btnModificarPq = new javax.swing.JButton();
+        btnEliminarPq = new javax.swing.JButton();
+        btnLimpiarPq = new javax.swing.JButton();
+        jScrollPane3 = new javax.swing.JScrollPane();
+        tablaPq = new javax.swing.JTable();
 
-        JPanel izquierda = new JPanel(new BorderLayout());
-        izquierda.add(form, BorderLayout.NORTH);
-        izquierda.add(botones, BorderLayout.SOUTH);
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        getContentPane().setLayout(null);
 
-        modeloAd = new DefaultTableModel(new String[]{"Código", "Nombre", "Precio", "Disponibles", "Proyecto"}, 0);
-        tablaAd = new JTable(modeloAd);
+        jLabel1.setText("ADICIONALES");
 
-        JPanel panel = new JPanel(new BorderLayout(10, 10));
-        panel.setBorder(BorderFactory.createTitledBorder("Adicionales"));
-        panel.add(izquierda, BorderLayout.WEST);
-        panel.add(new JScrollPane(tablaAd), BorderLayout.CENTER);
-        return panel;
-    }
+        getContentPane().add(jLabel1);
+        jLabel1.setBounds(20, 10, 300, 20);
+        jLabel2.setText("Código:");
 
-    private JPanel crearPanelPaquetes() {
-        JPanel form = new JPanel(new GridLayout(3, 2, 5, 5));
-        form.add(new JLabel("Código:"));
-        form.add(txtCodigoPq);
-        form.add(new JLabel("Nombre:"));
-        form.add(txtNombrePq);
-        form.add(new JLabel("Precio promocional (S/):"));
-        form.add(txtPrecioPq);
+        getContentPane().add(jLabel2);
+        jLabel2.setBounds(20, 40, 145, 25);
 
-        lstAdicionales.setSelectionMode(ListSelectionModel.MULTIPLE_INTERVAL_SELECTION);
-        JScrollPane scrollLista = new JScrollPane(lstAdicionales);
-        scrollLista.setBorder(BorderFactory.createTitledBorder("Adicionales incluidos (Ctrl/Cmd + clic)"));
+        getContentPane().add(txtCodigo);
+        txtCodigo.setBounds(170, 40, 240, 25);
+        jLabel3.setText("Nombre:");
 
-        JPanel botones = new JPanel(new FlowLayout());
-        botones.add(btnRegistrarPq);
-        botones.add(btnModificarPq);
-        botones.add(btnEliminarPq);
-        botones.add(btnLimpiarPq);
+        getContentPane().add(jLabel3);
+        jLabel3.setBounds(20, 70, 145, 25);
 
-        JPanel izquierda = new JPanel(new BorderLayout(5, 5));
-        izquierda.add(form, BorderLayout.NORTH);
-        izquierda.add(scrollLista, BorderLayout.CENTER);
-        izquierda.add(botones, BorderLayout.SOUTH);
+        getContentPane().add(txtNombre);
+        txtNombre.setBounds(170, 70, 240, 25);
+        jLabel4.setText("Precio (S/):");
 
-        modeloPq = new DefaultTableModel(new String[]{"Código", "Nombre", "Adicionales", "Precio normal", "Precio promocional"}, 0);
-        tablaPq = new JTable(modeloPq);
+        getContentPane().add(jLabel4);
+        jLabel4.setBounds(20, 100, 145, 25);
 
-        JPanel panel = new JPanel(new BorderLayout(10, 10));
-        panel.setBorder(BorderFactory.createTitledBorder("Paquetes promocionales"));
-        panel.add(izquierda, BorderLayout.WEST);
-        panel.add(new JScrollPane(tablaPq), BorderLayout.CENTER);
-        return panel;
-    }
+        getContentPane().add(txtPrecio);
+        txtPrecio.setBounds(170, 100, 240, 25);
+        jLabel5.setText("Cantidad disponible:");
+
+        getContentPane().add(jLabel5);
+        jLabel5.setBounds(20, 130, 145, 25);
+
+        getContentPane().add(txtCantidad);
+        txtCantidad.setBounds(170, 130, 240, 25);
+        jLabel6.setText("Proyecto:");
+
+        getContentPane().add(jLabel6);
+        jLabel6.setBounds(20, 160, 145, 25);
+
+        getContentPane().add(cboProyecto);
+        cboProyecto.setBounds(170, 160, 240, 25);
+        btnRegistrarAd.setText("Registrar");
+        btnRegistrarAd.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnRegistrarAdActionPerformed(evt);
+            }
+        });
+
+        getContentPane().add(btnRegistrarAd);
+        btnRegistrarAd.setBounds(20, 200, 95, 28);
+        btnModificarAd.setText("Modificar");
+        btnModificarAd.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnModificarAdActionPerformed(evt);
+            }
+        });
+
+        getContentPane().add(btnModificarAd);
+        btnModificarAd.setBounds(120, 200, 95, 28);
+        btnEliminarAd.setText("Eliminar");
+        btnEliminarAd.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnEliminarAdActionPerformed(evt);
+            }
+        });
+
+        getContentPane().add(btnEliminarAd);
+        btnEliminarAd.setBounds(220, 200, 95, 28);
+        btnLimpiarAd.setText("Limpiar");
+        btnLimpiarAd.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnLimpiarAdActionPerformed(evt);
+            }
+        });
+
+        getContentPane().add(btnLimpiarAd);
+        btnLimpiarAd.setBounds(320, 200, 95, 28);
+        tablaAd.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+
+            },
+            new String [] {
+                "Código", "Nombre", "Precio", "Disponibles", "Proyecto"
+            }
+        ));
+        tablaAd.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                tablaAdMouseClicked(evt);
+            }
+        });
+        jScrollPane1.setViewportView(tablaAd);
+
+        getContentPane().add(jScrollPane1);
+        jScrollPane1.setBounds(430, 40, 540, 190);
+        jLabel7.setText("PAQUETES PROMOCIONALES");
+
+        getContentPane().add(jLabel7);
+        jLabel7.setBounds(20, 260, 300, 20);
+        jLabel8.setText("Código:");
+
+        getContentPane().add(jLabel8);
+        jLabel8.setBounds(20, 290, 145, 25);
+
+        getContentPane().add(txtCodigoPq);
+        txtCodigoPq.setBounds(170, 290, 240, 25);
+        jLabel9.setText("Nombre:");
+
+        getContentPane().add(jLabel9);
+        jLabel9.setBounds(20, 320, 145, 25);
+
+        getContentPane().add(txtNombrePq);
+        txtNombrePq.setBounds(170, 320, 240, 25);
+        jLabel10.setText("Precio promocional (S/):");
+
+        getContentPane().add(jLabel10);
+        jLabel10.setBounds(20, 350, 145, 25);
+
+        getContentPane().add(txtPrecioPq);
+        txtPrecioPq.setBounds(170, 350, 240, 25);
+        jLabel11.setText("Adicionales incluidos (Ctrl/Cmd + clic):");
+
+        getContentPane().add(jLabel11);
+        jLabel11.setBounds(20, 380, 350, 20);
+        jScrollPane2.setViewportView(lstAdicionales);
+
+        getContentPane().add(jScrollPane2);
+        jScrollPane2.setBounds(20, 405, 390, 170);
+        btnRegistrarPq.setText("Registrar");
+        btnRegistrarPq.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnRegistrarPqActionPerformed(evt);
+            }
+        });
+
+        getContentPane().add(btnRegistrarPq);
+        btnRegistrarPq.setBounds(20, 590, 95, 28);
+        btnModificarPq.setText("Modificar");
+        btnModificarPq.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnModificarPqActionPerformed(evt);
+            }
+        });
+
+        getContentPane().add(btnModificarPq);
+        btnModificarPq.setBounds(120, 590, 95, 28);
+        btnEliminarPq.setText("Eliminar");
+        btnEliminarPq.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnEliminarPqActionPerformed(evt);
+            }
+        });
+
+        getContentPane().add(btnEliminarPq);
+        btnEliminarPq.setBounds(220, 590, 95, 28);
+        btnLimpiarPq.setText("Limpiar");
+        btnLimpiarPq.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnLimpiarPqActionPerformed(evt);
+            }
+        });
+
+        getContentPane().add(btnLimpiarPq);
+        btnLimpiarPq.setBounds(320, 590, 95, 28);
+        tablaPq.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+
+            },
+            new String [] {
+                "Código", "Nombre", "Adicionales", "Precio normal", "Precio promocional"
+            }
+        ));
+        tablaPq.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                tablaPqMouseClicked(evt);
+            }
+        });
+        jScrollPane3.setViewportView(tablaPq);
+
+        getContentPane().add(jScrollPane3);
+        jScrollPane3.setBounds(430, 290, 540, 330);
+    }// </editor-fold>//GEN-END:initComponents
+
+    private void btnRegistrarAdActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRegistrarAdActionPerformed
+        registrarAdicional();
+    }//GEN-LAST:event_btnRegistrarAdActionPerformed
+
+    private void btnModificarAdActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnModificarAdActionPerformed
+        modificarAdicional();
+    }//GEN-LAST:event_btnModificarAdActionPerformed
+
+    private void btnEliminarAdActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEliminarAdActionPerformed
+        eliminarAdicional();
+    }//GEN-LAST:event_btnEliminarAdActionPerformed
+
+    private void btnLimpiarAdActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLimpiarAdActionPerformed
+        limpiarAdicional();
+    }//GEN-LAST:event_btnLimpiarAdActionPerformed
+
+    private void tablaAdMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tablaAdMouseClicked
+        seleccionarAdicional();
+    }//GEN-LAST:event_tablaAdMouseClicked
+
+    private void btnRegistrarPqActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRegistrarPqActionPerformed
+        registrarPaquete();
+    }//GEN-LAST:event_btnRegistrarPqActionPerformed
+
+    private void btnModificarPqActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnModificarPqActionPerformed
+        modificarPaquete();
+    }//GEN-LAST:event_btnModificarPqActionPerformed
+
+    private void btnEliminarPqActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEliminarPqActionPerformed
+        eliminarPaquete();
+    }//GEN-LAST:event_btnEliminarPqActionPerformed
+
+    private void btnLimpiarPqActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLimpiarPqActionPerformed
+        limpiarPaquete();
+    }//GEN-LAST:event_btnLimpiarPqActionPerformed
+
+    private void tablaPqMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tablaPqMouseClicked
+        seleccionarPaquete();
+    }//GEN-LAST:event_tablaPqMouseClicked
 
     private void mostrarResultado(String resultado, String exito) {
         if (resultado.isEmpty()) {
@@ -367,4 +502,40 @@ public class VentanaAdicionales extends VentanaBase {
         sistema.cargarDatosPrueba();
         new VentanaAdicionales(sistema).setVisible(true);
     }
+
+    // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnEliminarAd;
+    private javax.swing.JButton btnEliminarPq;
+    private javax.swing.JButton btnLimpiarAd;
+    private javax.swing.JButton btnLimpiarPq;
+    private javax.swing.JButton btnModificarAd;
+    private javax.swing.JButton btnModificarPq;
+    private javax.swing.JButton btnRegistrarAd;
+    private javax.swing.JButton btnRegistrarPq;
+    private javax.swing.JComboBox<String> cboProyecto;
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel10;
+    private javax.swing.JLabel jLabel11;
+    private javax.swing.JLabel jLabel2;
+    private javax.swing.JLabel jLabel3;
+    private javax.swing.JLabel jLabel4;
+    private javax.swing.JLabel jLabel5;
+    private javax.swing.JLabel jLabel6;
+    private javax.swing.JLabel jLabel7;
+    private javax.swing.JLabel jLabel8;
+    private javax.swing.JLabel jLabel9;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JScrollPane jScrollPane2;
+    private javax.swing.JScrollPane jScrollPane3;
+    private javax.swing.JList<Adicional> lstAdicionales;
+    private javax.swing.JTable tablaAd;
+    private javax.swing.JTable tablaPq;
+    private javax.swing.JTextField txtCantidad;
+    private javax.swing.JTextField txtCodigo;
+    private javax.swing.JTextField txtCodigoPq;
+    private javax.swing.JTextField txtNombre;
+    private javax.swing.JTextField txtNombrePq;
+    private javax.swing.JTextField txtPrecio;
+    private javax.swing.JTextField txtPrecioPq;
+    // End of variables declaration//GEN-END:variables
 }

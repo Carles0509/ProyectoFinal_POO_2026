@@ -8,6 +8,9 @@ import ventas.Venta;
  * @author aestradaeew
  */
 public class EstadoCuenta {
+    private final double TASA_IGV = 0.18;
+    private final double PORCENTAJE_CONSTRUCCION = 0.50;
+
     private Venta venta;
     private LocalDate fechaCorte;
     private double capitalPagado;
@@ -47,15 +50,15 @@ public class EstadoCuenta {
     }
 
     public double getValorTerreno() {
-        return getPrecioTotal() * (1 - Comprobante.PORCENTAJE_CONSTRUCCION);
+        return getPrecioTotal() * (1 - PORCENTAJE_CONSTRUCCION);
     }
 
     public double getValorConstruccion() {
-        return getPrecioTotal() * Comprobante.PORCENTAJE_CONSTRUCCION;
+        return getPrecioTotal() * PORCENTAJE_CONSTRUCCION;
     }
 
     public double getIgv() {
-        return getValorConstruccion() - getValorConstruccion() / (1 + Comprobante.TASA_IGV);
+        return getValorConstruccion() - getValorConstruccion() / (1 + TASA_IGV);
     }
 
     public double getTotalPagado() {

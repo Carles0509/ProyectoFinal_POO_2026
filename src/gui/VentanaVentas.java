@@ -2,23 +2,7 @@ package gui;
 
 import gestores.Sistema;
 import inmuebles.UnidadesInmobiliarias;
-import java.awt.BorderLayout;
-import java.awt.FlowLayout;
-import java.awt.GridLayout;
-import java.awt.event.MouseAdapter;
-import java.awt.event.MouseEvent;
-import javax.swing.BorderFactory;
 import javax.swing.DefaultListModel;
-import javax.swing.JButton;
-import javax.swing.JComboBox;
-import javax.swing.JLabel;
-import javax.swing.JList;
-import javax.swing.JPanel;
-import javax.swing.JScrollPane;
-import javax.swing.JTable;
-import javax.swing.JTextArea;
-import javax.swing.JTextField;
-import javax.swing.ListSelectionModel;
 import javax.swing.table.DefaultTableModel;
 import personas.AsesorInmobiliario;
 import personas.Cliente;
@@ -31,118 +15,258 @@ import ventas.Venta;
  * @author Luciano
  */
 public class VentanaVentas extends VentanaBase {
-    private JComboBox<Cliente> cboCliente = new JComboBox<>();
-    private JComboBox<String> cboUnidad = new JComboBox<>();
     private UnidadesInmobiliarias[] unidadesCombo = new UnidadesInmobiliarias[500];
-
-    private JComboBox<Cliente> cboCopropietario = new JComboBox<>();
-    private JButton btnAgregarCopropietario = new JButton("Agregar");
-    private JButton btnQuitarCopropietarios = new JButton("Quitar todos");
-    private JLabel lblCopropietarios = new JLabel("Ninguno");
     private Cliente[] copropietarios = new Cliente[5];
     private int cantidadCopropietarios = 0;
-
     private DefaultListModel<ItemVendible> modeloItems = new DefaultListModel<>();
-    private JList<ItemVendible> lstItems = new JList<>(modeloItems);
-
-    private JTextField txtCuotaInicial = new JTextField(10);
-    private JComboBox<Integer> cboCuotas = new JComboBox<>();
-
-    private JTextArea txtResumen = new JTextArea(9, 28);
-
-    private JButton btnCalcular = new JButton("Calcular");
-    private JButton btnRegistrar = new JButton("Registrar venta");
-    private JButton btnDesistir = new JButton("Desistir venta");
-    private JButton btnActualizar = new JButton("Actualizar listas");
-    private JButton btnLimpiar = new JButton("Limpiar");
-
     private DefaultTableModel modeloVentas;
-    private JTable tablaVentas;
     private DefaultTableModel modeloCronograma;
-    private JTable tablaCronograma;
 
     public VentanaVentas(Sistema sistema) {
         super("Separación y Venta de Unidades", 1200, 750, sistema);
-
+        initComponents();
+        modeloVentas = (DefaultTableModel) tablaVentas.getModel();
+        modeloCronograma = (DefaultTableModel) tablaCronograma.getModel();
+        lstItems.setModel(modeloItems);
         for (int i = 1; i <= 24; i++) {
             cboCuotas.addItem(i);
         }
-
-        JPanel form = new JPanel(new GridLayout(6, 2, 5, 5));
-        form.setBorder(BorderFactory.createTitledBorder("Nueva venta"));
-        form.add(new JLabel("Cliente:"));
-        form.add(cboCliente);
-        form.add(new JLabel("Unidad disponible:"));
-        form.add(cboUnidad);
-        form.add(new JLabel("Copropietario:"));
-        JPanel panelCopro = new JPanel(new BorderLayout());
-        panelCopro.add(cboCopropietario, BorderLayout.CENTER);
-        panelCopro.add(btnAgregarCopropietario, BorderLayout.EAST);
-        form.add(panelCopro);
-        form.add(btnQuitarCopropietarios);
-        form.add(lblCopropietarios);
-        form.add(new JLabel("Cuota inicial (S/):"));
-        form.add(txtCuotaInicial);
-        form.add(new JLabel("N° de cuotas directas:"));
-        form.add(cboCuotas);
-
-        lstItems.setSelectionMode(ListSelectionModel.MULTIPLE_INTERVAL_SELECTION);
-        JScrollPane scrollItems = new JScrollPane(lstItems);
-        scrollItems.setBorder(BorderFactory.createTitledBorder("Adicionales y paquetes (Ctrl/Cmd + clic)"));
-
-        txtResumen.setEditable(false);
-        JScrollPane scrollResumen = new JScrollPane(txtResumen);
-        scrollResumen.setBorder(BorderFactory.createTitledBorder("Resumen de precio"));
-
-        JPanel superior = new JPanel(new GridLayout(1, 3, 10, 10));
-        superior.add(form);
-        superior.add(scrollItems);
-        superior.add(scrollResumen);
-
-        JPanel botones = new JPanel(new FlowLayout());
-        botones.add(btnCalcular);
-        botones.add(btnRegistrar);
-        botones.add(btnDesistir);
-        botones.add(btnLimpiar);
-        botones.add(btnActualizar);
-
-        JPanel norte = new JPanel(new BorderLayout());
-        norte.add(superior, BorderLayout.CENTER);
-        norte.add(botones, BorderLayout.SOUTH);
-        add(norte, BorderLayout.NORTH);
-
-        modeloVentas = new DefaultTableModel(new String[]{"Contrato", "Cliente", "Unidad", "Modalidad", "Adicionales", "Copropietarios", "Precio total", "Inicial", "Cuotas", "Cuota mensual", "Estado"}, 0);
-        tablaVentas = new JTable(modeloVentas);
-        JScrollPane scrollVentas = new JScrollPane(tablaVentas);
-        scrollVentas.setBorder(BorderFactory.createTitledBorder("Ventas registradas"));
-
-        modeloCronograma = new DefaultTableModel(new String[]{"N° cuota", "Vencimiento", "Monto", "Estado"}, 0);
-        tablaCronograma = new JTable(modeloCronograma);
-        JScrollPane scrollCronograma = new JScrollPane(tablaCronograma);
-        scrollCronograma.setBorder(BorderFactory.createTitledBorder("Cronograma de pagos de la venta seleccionada"));
-
-        JPanel centro = new JPanel(new GridLayout(2, 1, 10, 10));
-        centro.add(scrollVentas);
-        centro.add(scrollCronograma);
-        add(centro, BorderLayout.CENTER);
-
-        btnAgregarCopropietario.addActionListener(e -> agregarCopropietario());
-        btnQuitarCopropietarios.addActionListener(e -> quitarCopropietarios());
-        btnCalcular.addActionListener(e -> calcular());
-        btnRegistrar.addActionListener(e -> registrar());
-        btnDesistir.addActionListener(e -> desistir());
-        btnLimpiar.addActionListener(e -> limpiar());
-        btnActualizar.addActionListener(e -> cargarListas());
-        tablaVentas.addMouseListener(new MouseAdapter() {
-            @Override
-            public void mouseClicked(MouseEvent e) {
-                mostrarCronograma();
-            }
-        });
-
         cargarListas();
         actualizarTablaVentas();
     }
+
+    @SuppressWarnings("unchecked")
+    // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
+    private void initComponents() {
+
+        jLabel1 = new javax.swing.JLabel();
+        jLabel2 = new javax.swing.JLabel();
+        cboCliente = new javax.swing.JComboBox<>();
+        jLabel3 = new javax.swing.JLabel();
+        cboUnidad = new javax.swing.JComboBox<>();
+        jLabel4 = new javax.swing.JLabel();
+        cboCopropietario = new javax.swing.JComboBox<>();
+        btnAgregarCopropietario = new javax.swing.JButton();
+        btnQuitarCopropietarios = new javax.swing.JButton();
+        lblCopropietarios = new javax.swing.JLabel();
+        jLabel5 = new javax.swing.JLabel();
+        txtCuotaInicial = new javax.swing.JTextField();
+        jLabel6 = new javax.swing.JLabel();
+        cboCuotas = new javax.swing.JComboBox<>();
+        jLabel7 = new javax.swing.JLabel();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        lstItems = new javax.swing.JList<>();
+        jLabel8 = new javax.swing.JLabel();
+        jScrollPane2 = new javax.swing.JScrollPane();
+        txtResumen = new javax.swing.JTextArea();
+        btnCalcular = new javax.swing.JButton();
+        btnRegistrar = new javax.swing.JButton();
+        btnDesistir = new javax.swing.JButton();
+        btnLimpiar = new javax.swing.JButton();
+        btnActualizar = new javax.swing.JButton();
+        jLabel9 = new javax.swing.JLabel();
+        jScrollPane3 = new javax.swing.JScrollPane();
+        tablaVentas = new javax.swing.JTable();
+        jLabel10 = new javax.swing.JLabel();
+        jScrollPane4 = new javax.swing.JScrollPane();
+        tablaCronograma = new javax.swing.JTable();
+
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        getContentPane().setLayout(null);
+
+        jLabel1.setText("NUEVA VENTA");
+
+        getContentPane().add(jLabel1);
+        jLabel1.setBounds(20, 10, 300, 20);
+        jLabel2.setText("Cliente:");
+
+        getContentPane().add(jLabel2);
+        jLabel2.setBounds(20, 40, 140, 25);
+
+        getContentPane().add(cboCliente);
+        cboCliente.setBounds(165, 40, 260, 25);
+        jLabel3.setText("Unidad disponible:");
+
+        getContentPane().add(jLabel3);
+        jLabel3.setBounds(20, 70, 140, 25);
+
+        getContentPane().add(cboUnidad);
+        cboUnidad.setBounds(165, 70, 260, 25);
+        jLabel4.setText("Copropietario:");
+
+        getContentPane().add(jLabel4);
+        jLabel4.setBounds(20, 100, 140, 25);
+
+        getContentPane().add(cboCopropietario);
+        cboCopropietario.setBounds(165, 100, 170, 25);
+        btnAgregarCopropietario.setText("Agregar");
+        btnAgregarCopropietario.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnAgregarCopropietarioActionPerformed(evt);
+            }
+        });
+
+        getContentPane().add(btnAgregarCopropietario);
+        btnAgregarCopropietario.setBounds(340, 100, 85, 25);
+        btnQuitarCopropietarios.setText("Quitar todos");
+        btnQuitarCopropietarios.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnQuitarCopropietariosActionPerformed(evt);
+            }
+        });
+
+        getContentPane().add(btnQuitarCopropietarios);
+        btnQuitarCopropietarios.setBounds(20, 130, 140, 25);
+        lblCopropietarios.setText("Ninguno");
+
+        getContentPane().add(lblCopropietarios);
+        lblCopropietarios.setBounds(165, 130, 260, 25);
+        jLabel5.setText("Cuota inicial (S/):");
+
+        getContentPane().add(jLabel5);
+        jLabel5.setBounds(20, 160, 140, 25);
+
+        getContentPane().add(txtCuotaInicial);
+        txtCuotaInicial.setBounds(165, 160, 260, 25);
+        jLabel6.setText("N° de cuotas directas:");
+
+        getContentPane().add(jLabel6);
+        jLabel6.setBounds(20, 190, 140, 25);
+
+        getContentPane().add(cboCuotas);
+        cboCuotas.setBounds(165, 190, 260, 25);
+        jLabel7.setText("Adicionales y paquetes (Ctrl/Cmd + clic):");
+
+        getContentPane().add(jLabel7);
+        jLabel7.setBounds(450, 10, 330, 20);
+        jScrollPane1.setViewportView(lstItems);
+
+        getContentPane().add(jScrollPane1);
+        jScrollPane1.setBounds(450, 40, 330, 175);
+        jLabel8.setText("Resumen de precio:");
+
+        getContentPane().add(jLabel8);
+        jLabel8.setBounds(800, 10, 300, 20);
+        txtResumen.setEditable(false);
+        jScrollPane2.setViewportView(txtResumen);
+
+        getContentPane().add(jScrollPane2);
+        jScrollPane2.setBounds(800, 40, 375, 175);
+        btnCalcular.setText("Calcular");
+        btnCalcular.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnCalcularActionPerformed(evt);
+            }
+        });
+
+        getContentPane().add(btnCalcular);
+        btnCalcular.setBounds(300, 230, 100, 28);
+        btnRegistrar.setText("Registrar venta");
+        btnRegistrar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnRegistrarActionPerformed(evt);
+            }
+        });
+
+        getContentPane().add(btnRegistrar);
+        btnRegistrar.setBounds(410, 230, 130, 28);
+        btnDesistir.setText("Desistir venta");
+        btnDesistir.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnDesistirActionPerformed(evt);
+            }
+        });
+
+        getContentPane().add(btnDesistir);
+        btnDesistir.setBounds(550, 230, 130, 28);
+        btnLimpiar.setText("Limpiar");
+        btnLimpiar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnLimpiarActionPerformed(evt);
+            }
+        });
+
+        getContentPane().add(btnLimpiar);
+        btnLimpiar.setBounds(690, 230, 100, 28);
+        btnActualizar.setText("Actualizar listas");
+        btnActualizar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnActualizarActionPerformed(evt);
+            }
+        });
+
+        getContentPane().add(btnActualizar);
+        btnActualizar.setBounds(800, 230, 140, 28);
+        jLabel9.setText("VENTAS REGISTRADAS");
+
+        getContentPane().add(jLabel9);
+        jLabel9.setBounds(20, 270, 300, 20);
+        tablaVentas.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+
+            },
+            new String [] {
+                "Contrato", "Cliente", "Unidad", "Modalidad", "Adicionales", "Copropietarios", "Precio total", "Inicial", "Cuotas", "Cuota mensual", "Estado"
+            }
+        ));
+        tablaVentas.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                tablaVentasMouseClicked(evt);
+            }
+        });
+        jScrollPane3.setViewportView(tablaVentas);
+
+        getContentPane().add(jScrollPane3);
+        jScrollPane3.setBounds(20, 295, 1155, 180);
+        jLabel10.setText("CRONOGRAMA DE PAGOS DE LA VENTA SELECCIONADA");
+
+        getContentPane().add(jLabel10);
+        jLabel10.setBounds(20, 485, 400, 20);
+        tablaCronograma.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+
+            },
+            new String [] {
+                "N° cuota", "Vencimiento", "Monto", "Estado"
+            }
+        ));
+        jScrollPane4.setViewportView(tablaCronograma);
+
+        getContentPane().add(jScrollPane4);
+        jScrollPane4.setBounds(20, 510, 1155, 190);
+    }// </editor-fold>//GEN-END:initComponents
+
+    private void btnAgregarCopropietarioActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAgregarCopropietarioActionPerformed
+        agregarCopropietario();
+    }//GEN-LAST:event_btnAgregarCopropietarioActionPerformed
+
+    private void btnQuitarCopropietariosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnQuitarCopropietariosActionPerformed
+        quitarCopropietarios();
+    }//GEN-LAST:event_btnQuitarCopropietariosActionPerformed
+
+    private void btnCalcularActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCalcularActionPerformed
+        calcular();
+    }//GEN-LAST:event_btnCalcularActionPerformed
+
+    private void btnRegistrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRegistrarActionPerformed
+        registrar();
+    }//GEN-LAST:event_btnRegistrarActionPerformed
+
+    private void btnDesistirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDesistirActionPerformed
+        desistir();
+    }//GEN-LAST:event_btnDesistirActionPerformed
+
+    private void btnLimpiarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLimpiarActionPerformed
+        limpiar();
+    }//GEN-LAST:event_btnLimpiarActionPerformed
+
+    private void btnActualizarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnActualizarActionPerformed
+        cargarListas();
+    }//GEN-LAST:event_btnActualizarActionPerformed
+
+    private void tablaVentasMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tablaVentasMouseClicked
+        mostrarCronograma();
+    }//GEN-LAST:event_tablaVentasMouseClicked
 
     private void cargarListas() {
         cboCliente.removeAllItems();
@@ -358,4 +482,38 @@ public class VentanaVentas extends VentanaBase {
         sistema.cargarDatosPrueba();
         new VentanaVentas(sistema).setVisible(true);
     }
+
+    // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnActualizar;
+    private javax.swing.JButton btnAgregarCopropietario;
+    private javax.swing.JButton btnCalcular;
+    private javax.swing.JButton btnDesistir;
+    private javax.swing.JButton btnLimpiar;
+    private javax.swing.JButton btnQuitarCopropietarios;
+    private javax.swing.JButton btnRegistrar;
+    private javax.swing.JComboBox<Cliente> cboCliente;
+    private javax.swing.JComboBox<Cliente> cboCopropietario;
+    private javax.swing.JComboBox<Integer> cboCuotas;
+    private javax.swing.JComboBox<String> cboUnidad;
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel10;
+    private javax.swing.JLabel jLabel2;
+    private javax.swing.JLabel jLabel3;
+    private javax.swing.JLabel jLabel4;
+    private javax.swing.JLabel jLabel5;
+    private javax.swing.JLabel jLabel6;
+    private javax.swing.JLabel jLabel7;
+    private javax.swing.JLabel jLabel8;
+    private javax.swing.JLabel jLabel9;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JScrollPane jScrollPane2;
+    private javax.swing.JScrollPane jScrollPane3;
+    private javax.swing.JScrollPane jScrollPane4;
+    private javax.swing.JLabel lblCopropietarios;
+    private javax.swing.JList<ItemVendible> lstItems;
+    private javax.swing.JTable tablaCronograma;
+    private javax.swing.JTable tablaVentas;
+    private javax.swing.JTextField txtCuotaInicial;
+    private javax.swing.JTextArea txtResumen;
+    // End of variables declaration//GEN-END:variables
 }
