@@ -30,139 +30,288 @@ import ventas.Venta;
 public class VentanaAvanceObra extends VentanaBase {
     private GestorObra obra;
     private IngenieroResidente ingeniero;
-
-    private JComboBox<Proyecto> cboProyecto = new JComboBox<>();
-    private JTextField txtFecha = new JTextField(10);
-
-    private JComboBox<String> cboTorre = new JComboBox<>();
     private AvanceTorre plantilla = new AvanceTorre("", "");
-    private JComboBox<String> cboPartida = new JComboBox<>(plantilla.getPartidas());
-    private JTextField txtPorcentaje = new JTextField(6);
-    private JButton btnRegistrarAvance = new JButton("Registrar avance");
-    private JLabel lblAvanceTorre = new JLabel("Avance ponderado de la torre: 0.0%");
     private DefaultTableModel modeloPartidas;
     private DefaultTableModel modeloTorres;
-
     private DefaultTableModel modeloEntregas;
-    private JTable tablaEntregas;
     private Venta[] ventasEntrega = new Venta[200];
-    private JButton btnEntregar = new JButton("Registrar entrega");
-
-    private JComboBox<String> cboEntregadas = new JComboBox<>();
     private Venta[] ventasEntregadas = new Venta[200];
-    private JTextField txtDescripcion = new JTextField(30);
-    private JButton btnObservacion = new JButton("Registrar observación");
     private DefaultTableModel modeloObservaciones;
-    private JTable tablaObservaciones;
-    private JTextField txtSolucion = new JTextField(30);
-    private JButton btnCerrar = new JButton("Cerrar observación seleccionada");
 
     public VentanaAvanceObra(Sistema sistema) {
         super("Avance de Obra, Entrega y Postventa", 1100, 650, sistema);
+        initComponents();
         obra = sistema.getObra();
         if (sistema.getUsuarioActual() instanceof IngenieroResidente) {
             ingeniero = (IngenieroResidente) sistema.getUsuarioActual();
         }
+        modeloPartidas = (DefaultTableModel) tablaPartidas.getModel();
+        modeloTorres = (DefaultTableModel) tablaTorres.getModel();
+        modeloEntregas = (DefaultTableModel) tablaEntregas.getModel();
+        modeloObservaciones = (DefaultTableModel) tablaObservaciones.getModel();
+        for (int i = 0; i < plantilla.getPartidas().length; i++) {
+            cboPartida.addItem(plantilla.getPartidas()[i]);
+        }
         txtFecha.setText(LocalDate.now().toString());
-
-        JPanel superior = new JPanel(new FlowLayout(FlowLayout.LEFT));
-        superior.add(new JLabel("Proyecto:"));
-        superior.add(cboProyecto);
-        superior.add(new JLabel("Fecha (aaaa-mm-dd):"));
-        superior.add(txtFecha);
-        add(superior, BorderLayout.NORTH);
-
-        JTabbedPane pestanas = new JTabbedPane();
-        pestanas.addTab("Avance de obra", crearPanelAvance());
-        pestanas.addTab("Entrega de unidades", crearPanelEntrega());
-        pestanas.addTab("Postventa (garantía)", crearPanelPostventa());
-        add(pestanas, BorderLayout.CENTER);
-
         cargarProyectos();
-        cboProyecto.addActionListener(e -> cambiarProyecto());
-        cboTorre.addActionListener(e -> mostrarPartidas());
-        btnRegistrarAvance.addActionListener(e -> registrarAvance());
-        btnEntregar.addActionListener(e -> entregar());
-        btnObservacion.addActionListener(e -> registrarObservacion());
-        btnCerrar.addActionListener(e -> cerrarObservacion());
         cambiarProyecto();
     }
 
-    private DefaultTableModel crearModelo(String[] columnas) {
-        return new DefaultTableModel(columnas, 0) {
-            @Override
-            public boolean isCellEditable(int fila, int columna) {
-                return false;
+    @SuppressWarnings("unchecked")
+    // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
+    private void initComponents() {
+
+        jLabel10 = new javax.swing.JLabel();
+        cboProyecto = new javax.swing.JComboBox<>();
+        jLabel11 = new javax.swing.JLabel();
+        txtFecha = new javax.swing.JTextField();
+        pestanas = new javax.swing.JTabbedPane();
+        panelAvance = new javax.swing.JPanel();
+        jLabel1 = new javax.swing.JLabel();
+        cboTorre = new javax.swing.JComboBox<>();
+        jLabel2 = new javax.swing.JLabel();
+        cboPartida = new javax.swing.JComboBox<>();
+        jLabel3 = new javax.swing.JLabel();
+        txtPorcentaje = new javax.swing.JTextField();
+        lblAvanceTorre = new javax.swing.JLabel();
+        btnRegistrarAvance = new javax.swing.JButton();
+        jLabel4 = new javax.swing.JLabel();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        tablaPartidas = new javax.swing.JTable();
+        jLabel5 = new javax.swing.JLabel();
+        jScrollPane2 = new javax.swing.JScrollPane();
+        tablaTorres = new javax.swing.JTable();
+        panelEntrega = new javax.swing.JPanel();
+        jLabel6 = new javax.swing.JLabel();
+        jScrollPane3 = new javax.swing.JScrollPane();
+        tablaEntregas = new javax.swing.JTable();
+        btnEntregar = new javax.swing.JButton();
+        panelPostventa = new javax.swing.JPanel();
+        jLabel7 = new javax.swing.JLabel();
+        cboEntregadas = new javax.swing.JComboBox<>();
+        jLabel8 = new javax.swing.JLabel();
+        txtDescripcion = new javax.swing.JTextField();
+        btnObservacion = new javax.swing.JButton();
+        jScrollPane4 = new javax.swing.JScrollPane();
+        tablaObservaciones = new javax.swing.JTable();
+        jLabel9 = new javax.swing.JLabel();
+        txtSolucion = new javax.swing.JTextField();
+        btnCerrar = new javax.swing.JButton();
+
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        getContentPane().setLayout(null);
+
+        jLabel10.setText("Proyecto:");
+
+        getContentPane().add(jLabel10);
+        jLabel10.setBounds(20, 15, 70, 25);
+
+        cboProyecto.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                cboProyectoActionPerformed(evt);
             }
-        };
-    }
+        });
 
-    private JPanel crearPanelAvance() {
-        JPanel form = new JPanel(new GridLayout(4, 2, 5, 5));
-        form.setBorder(BorderFactory.createTitledBorder("Registrar avance por partida"));
-        form.add(new JLabel("Torre:"));
-        form.add(cboTorre);
-        form.add(new JLabel("Partida:"));
-        form.add(cboPartida);
-        form.add(new JLabel("Porcentaje de avance (0 - 100):"));
-        form.add(txtPorcentaje);
-        form.add(lblAvanceTorre);
-        form.add(btnRegistrarAvance);
+        getContentPane().add(cboProyecto);
+        cboProyecto.setBounds(90, 15, 300, 25);
 
-        modeloPartidas = crearModelo(new String[]{"Partida", "Peso", "Avance", "Aporte al total"});
-        JScrollPane scrollPartidas = new JScrollPane(new JTable(modeloPartidas));
-        scrollPartidas.setBorder(BorderFactory.createTitledBorder("Partidas de la torre seleccionada"));
+        jLabel11.setText("Fecha (aaaa-mm-dd):");
 
-        JPanel izquierda = new JPanel(new BorderLayout(5, 5));
-        izquierda.add(form, BorderLayout.NORTH);
-        izquierda.add(scrollPartidas, BorderLayout.CENTER);
+        getContentPane().add(jLabel11);
+        jLabel11.setBounds(410, 15, 140, 25);
 
-        modeloTorres = crearModelo(new String[]{"Torre", "Estructuras", "Albañilería", "Instalaciones", "Acabados", "Avance ponderado"});
-        JScrollPane scrollTorres = new JScrollPane(new JTable(modeloTorres));
-        scrollTorres.setBorder(BorderFactory.createTitledBorder("Avance de todas las torres del proyecto"));
 
-        JPanel panel = new JPanel(new GridLayout(1, 2, 10, 10));
-        panel.add(izquierda);
-        panel.add(scrollTorres);
-        return panel;
-    }
+        getContentPane().add(txtFecha);
+        txtFecha.setBounds(550, 15, 120, 25);
 
-    private JPanel crearPanelEntrega() {
-        modeloEntregas = crearModelo(new String[]{"Contrato", "Cliente", "Unidad", "Torre", "Avance torre", "Saldo pendiente", "Estado venta"});
-        tablaEntregas = new JTable(modeloEntregas);
-        JPanel panel = new JPanel(new BorderLayout(5, 5));
-        panel.add(new JLabel("  Se entrega solo si la torre tiene 100% de avance y la venta no tiene saldo pendiente."), BorderLayout.NORTH);
-        panel.add(new JScrollPane(tablaEntregas), BorderLayout.CENTER);
-        JPanel botones = new JPanel(new FlowLayout());
-        botones.add(btnEntregar);
-        panel.add(botones, BorderLayout.SOUTH);
-        return panel;
-    }
+        panelAvance.setLayout(null);
 
-    private JPanel crearPanelPostventa() {
-        JPanel registro = new JPanel(new FlowLayout(FlowLayout.LEFT));
-        registro.setBorder(BorderFactory.createTitledBorder("Nueva observación de garantía"));
-        registro.add(new JLabel("Unidad entregada:"));
-        registro.add(cboEntregadas);
-        registro.add(new JLabel("Descripción:"));
-        registro.add(txtDescripcion);
-        registro.add(btnObservacion);
+        jLabel1.setText("Torre:");
 
-        modeloObservaciones = crearModelo(new String[]{"N°", "Contrato", "Cliente", "Unidad", "Descripción", "Registro", "Estado", "Cierre", "Solución"});
-        tablaObservaciones = new JTable(modeloObservaciones);
+        panelAvance.add(jLabel1);
+        jLabel1.setBounds(10, 10, 200, 25);
+        cboTorre.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                cboTorreActionPerformed(evt);
+            }
+        });
 
-        JPanel cierre = new JPanel(new FlowLayout(FlowLayout.LEFT));
-        cierre.setBorder(BorderFactory.createTitledBorder("Cerrar observación"));
-        cierre.add(new JLabel("Solución aplicada:"));
-        cierre.add(txtSolucion);
-        cierre.add(btnCerrar);
+        panelAvance.add(cboTorre);
+        cboTorre.setBounds(220, 10, 200, 25);
+        jLabel2.setText("Partida:");
 
-        JPanel panel = new JPanel(new BorderLayout(5, 5));
-        panel.add(registro, BorderLayout.NORTH);
-        panel.add(new JScrollPane(tablaObservaciones), BorderLayout.CENTER);
-        panel.add(cierre, BorderLayout.SOUTH);
-        return panel;
-    }
+        panelAvance.add(jLabel2);
+        jLabel2.setBounds(10, 40, 200, 25);
+
+        panelAvance.add(cboPartida);
+        cboPartida.setBounds(220, 40, 200, 25);
+        jLabel3.setText("Porcentaje de avance (0 - 100):");
+
+        panelAvance.add(jLabel3);
+        jLabel3.setBounds(10, 70, 210, 25);
+
+        panelAvance.add(txtPorcentaje);
+        txtPorcentaje.setBounds(220, 70, 200, 25);
+        lblAvanceTorre.setText("Avance ponderado de la torre: 0.0%");
+
+        panelAvance.add(lblAvanceTorre);
+        lblAvanceTorre.setBounds(10, 100, 300, 25);
+        btnRegistrarAvance.setText("Registrar avance");
+        btnRegistrarAvance.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnRegistrarAvanceActionPerformed(evt);
+            }
+        });
+
+        panelAvance.add(btnRegistrarAvance);
+        btnRegistrarAvance.setBounds(320, 100, 150, 28);
+        jLabel4.setText("Partidas de la torre seleccionada");
+
+        panelAvance.add(jLabel4);
+        jLabel4.setBounds(10, 135, 300, 20);
+        tablaPartidas.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+
+            },
+            new String [] {
+                "Partida", "Peso", "Avance", "Aporte al total"
+            }
+        ));
+        jScrollPane1.setViewportView(tablaPartidas);
+
+        panelAvance.add(jScrollPane1);
+        jScrollPane1.setBounds(10, 160, 480, 345);
+        jLabel5.setText("Avance de todas las torres del proyecto");
+
+        panelAvance.add(jLabel5);
+        jLabel5.setBounds(510, 10, 400, 20);
+        tablaTorres.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+
+            },
+            new String [] {
+                "Torre", "Estructuras", "Albañilería", "Instalaciones", "Acabados", "Avance ponderado"
+            }
+        ));
+        jScrollPane2.setViewportView(tablaTorres);
+
+        panelAvance.add(jScrollPane2);
+        jScrollPane2.setBounds(510, 35, 525, 470);
+        pestanas.addTab("Avance de obra", panelAvance);
+
+        panelEntrega.setLayout(null);
+
+        jLabel6.setText("Se entrega solo si la torre tiene 100% de avance y la venta no tiene saldo pendiente.");
+
+        panelEntrega.add(jLabel6);
+        jLabel6.setBounds(10, 10, 700, 20);
+        tablaEntregas.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+
+            },
+            new String [] {
+                "Contrato", "Cliente", "Unidad", "Torre", "Avance torre", "Saldo pendiente", "Estado venta"
+            }
+        ));
+        jScrollPane3.setViewportView(tablaEntregas);
+
+        panelEntrega.add(jScrollPane3);
+        jScrollPane3.setBounds(10, 35, 1025, 430);
+        btnEntregar.setText("Registrar entrega");
+        btnEntregar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnEntregarActionPerformed(evt);
+            }
+        });
+
+        panelEntrega.add(btnEntregar);
+        btnEntregar.setBounds(440, 475, 170, 28);
+        pestanas.addTab("Entrega de unidades", panelEntrega);
+
+        panelPostventa.setLayout(null);
+
+        jLabel7.setText("Unidad entregada:");
+
+        panelPostventa.add(jLabel7);
+        jLabel7.setBounds(10, 10, 120, 25);
+
+        panelPostventa.add(cboEntregadas);
+        cboEntregadas.setBounds(130, 10, 250, 25);
+        jLabel8.setText("Descripción:");
+
+        panelPostventa.add(jLabel8);
+        jLabel8.setBounds(400, 10, 90, 25);
+
+        panelPostventa.add(txtDescripcion);
+        txtDescripcion.setBounds(490, 10, 330, 25);
+        btnObservacion.setText("Registrar observación");
+        btnObservacion.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnObservacionActionPerformed(evt);
+            }
+        });
+
+        panelPostventa.add(btnObservacion);
+        btnObservacion.setBounds(830, 10, 200, 28);
+        tablaObservaciones.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+
+            },
+            new String [] {
+                "N°", "Contrato", "Cliente", "Unidad", "Descripción", "Registro", "Estado", "Cierre", "Solución"
+            }
+        ));
+        jScrollPane4.setViewportView(tablaObservaciones);
+
+        panelPostventa.add(jScrollPane4);
+        jScrollPane4.setBounds(10, 45, 1025, 380);
+        jLabel9.setText("Solución aplicada:");
+
+        panelPostventa.add(jLabel9);
+        jLabel9.setBounds(10, 440, 130, 25);
+
+        panelPostventa.add(txtSolucion);
+        txtSolucion.setBounds(140, 440, 500, 25);
+        btnCerrar.setText("Cerrar observación seleccionada");
+        btnCerrar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnCerrarActionPerformed(evt);
+            }
+        });
+
+        panelPostventa.add(btnCerrar);
+        btnCerrar.setBounds(650, 440, 260, 28);
+        pestanas.addTab("Postventa (garantía)", panelPostventa);
+
+
+        getContentPane().add(pestanas);
+        pestanas.setBounds(20, 50, 1055, 555);
+
+    }// </editor-fold>//GEN-END:initComponents
+
+    private void cboProyectoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cboProyectoActionPerformed
+        cambiarProyecto();
+    }//GEN-LAST:event_cboProyectoActionPerformed
+
+    private void cboTorreActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cboTorreActionPerformed
+        mostrarPartidas();
+    }//GEN-LAST:event_cboTorreActionPerformed
+
+    private void btnRegistrarAvanceActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRegistrarAvanceActionPerformed
+        registrarAvance();
+    }//GEN-LAST:event_btnRegistrarAvanceActionPerformed
+
+    private void btnEntregarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEntregarActionPerformed
+        entregar();
+    }//GEN-LAST:event_btnEntregarActionPerformed
+
+    private void btnObservacionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnObservacionActionPerformed
+        registrarObservacion();
+    }//GEN-LAST:event_btnObservacionActionPerformed
+
+    private void btnCerrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCerrarActionPerformed
+        cerrarObservacion();
+    }//GEN-LAST:event_btnCerrarActionPerformed
 
     private void cargarProyectos() {
         cboProyecto.removeAllItems();
@@ -352,4 +501,43 @@ public class VentanaAvanceObra extends VentanaBase {
     private String porcentaje(double valor) {
         return String.format("%.1f", valor) + "%";
     }
+
+    // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnCerrar;
+    private javax.swing.JButton btnEntregar;
+    private javax.swing.JButton btnObservacion;
+    private javax.swing.JButton btnRegistrarAvance;
+    private javax.swing.JComboBox<String> cboEntregadas;
+    private javax.swing.JComboBox<String> cboPartida;
+    private javax.swing.JComboBox<Proyecto> cboProyecto;
+    private javax.swing.JComboBox<String> cboTorre;
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel10;
+    private javax.swing.JLabel jLabel11;
+    private javax.swing.JLabel jLabel2;
+    private javax.swing.JLabel jLabel3;
+    private javax.swing.JLabel jLabel4;
+    private javax.swing.JLabel jLabel5;
+    private javax.swing.JLabel jLabel6;
+    private javax.swing.JLabel jLabel7;
+    private javax.swing.JLabel jLabel8;
+    private javax.swing.JLabel jLabel9;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JScrollPane jScrollPane2;
+    private javax.swing.JScrollPane jScrollPane3;
+    private javax.swing.JScrollPane jScrollPane4;
+    private javax.swing.JLabel lblAvanceTorre;
+    private javax.swing.JPanel panelAvance;
+    private javax.swing.JPanel panelEntrega;
+    private javax.swing.JPanel panelPostventa;
+    private javax.swing.JTabbedPane pestanas;
+    private javax.swing.JTable tablaEntregas;
+    private javax.swing.JTable tablaObservaciones;
+    private javax.swing.JTable tablaPartidas;
+    private javax.swing.JTable tablaTorres;
+    private javax.swing.JTextField txtDescripcion;
+    private javax.swing.JTextField txtFecha;
+    private javax.swing.JTextField txtPorcentaje;
+    private javax.swing.JTextField txtSolucion;
+    // End of variables declaration//GEN-END:variables
 }

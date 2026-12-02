@@ -27,80 +27,217 @@ import personas.IngenieroResidente;
  * @author Luciano
  */
 public class VentanaEmpleados extends VentanaBase {
-    private JTextField txtDni = new JTextField(12);
-    private JTextField txtNombres = new JTextField(12);
-    private JTextField txtApellidos = new JTextField(12);
-    private JTextField txtUsuario = new JTextField(12);
-    private JPasswordField txtContrasena = new JPasswordField(12);
-    private JComboBox<String> cboRol = new JComboBox<>(new String[]{"Administrador", "Asesor Inmobiliario", "Ingeniero Residente"});
-    private JTextField txtCip = new JTextField(12);
-    private JComboBox<Proyecto> cboProyecto = new JComboBox<>();
-
-    private JButton btnRegistrar = new JButton("Registrar");
-    private JButton btnModificar = new JButton("Modificar");
-    private JButton btnEliminar = new JButton("Eliminar");
-    private JButton btnLimpiar = new JButton("Limpiar");
-
     private DefaultTableModel modelo;
-    private JTable tabla;
     private String dniSeleccionado = null;
 
     public VentanaEmpleados(Sistema sistema) {
         super("Gestión de Personal", 950, 600, sistema);
-
-        JPanel form = new JPanel(new GridLayout(8, 2, 5, 5));
-        form.setBorder(BorderFactory.createTitledBorder("Datos del empleado"));
-        form.add(new JLabel("DNI:"));
-        form.add(txtDni);
-        form.add(new JLabel("Nombres:"));
-        form.add(txtNombres);
-        form.add(new JLabel("Apellidos:"));
-        form.add(txtApellidos);
-        form.add(new JLabel("Usuario:"));
-        form.add(txtUsuario);
-        form.add(new JLabel("Contraseña:"));
-        form.add(txtContrasena);
-        form.add(new JLabel("Rol:"));
-        form.add(cboRol);
-        form.add(new JLabel("N° de colegiatura (CIP):"));
-        form.add(txtCip);
-        form.add(new JLabel("Proyecto a cargo:"));
-        form.add(cboProyecto);
-
-        JPanel botones = new JPanel(new FlowLayout());
-        botones.add(btnRegistrar);
-        botones.add(btnModificar);
-        botones.add(btnEliminar);
-        botones.add(btnLimpiar);
-
-        JPanel norte = new JPanel(new BorderLayout());
-        norte.add(form, BorderLayout.CENTER);
-        norte.add(botones, BorderLayout.SOUTH);
-        add(norte, BorderLayout.NORTH);
-
-        modelo = new DefaultTableModel(new String[]{"DNI", "Nombres", "Apellidos", "Usuario", "Rol", "CIP", "Proyecto"}, 0);
-        tabla = new JTable(modelo);
-        add(new JScrollPane(tabla), BorderLayout.CENTER);
-
+        initComponents();
+        modelo = (DefaultTableModel) tabla.getModel();
         for (int i = 0; i < sistema.getProyectos().getCantidadProyectos(); i++) {
             cboProyecto.addItem(sistema.getProyectos().obtenerProyecto(i));
         }
-
-        cboRol.addActionListener(e -> activarIngeniero());
-        btnRegistrar.addActionListener(e -> registrar());
-        btnModificar.addActionListener(e -> modificar());
-        btnEliminar.addActionListener(e -> eliminar());
-        btnLimpiar.addActionListener(e -> limpiar());
-        tabla.addMouseListener(new MouseAdapter() {
-            @Override
-            public void mouseClicked(MouseEvent e) {
-                seleccionarFila();
-            }
-        });
-
         activarIngeniero();
         actualizarTabla();
     }
+
+    @SuppressWarnings("unchecked")
+    // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
+    private void initComponents() {
+
+        jLabel1 = new javax.swing.JLabel();
+        jLabel2 = new javax.swing.JLabel();
+        txtDni = new javax.swing.JTextField();
+        jLabel3 = new javax.swing.JLabel();
+        txtNombres = new javax.swing.JTextField();
+        jLabel4 = new javax.swing.JLabel();
+        txtApellidos = new javax.swing.JTextField();
+        jLabel5 = new javax.swing.JLabel();
+        txtUsuario = new javax.swing.JTextField();
+        jLabel6 = new javax.swing.JLabel();
+        txtContrasena = new javax.swing.JPasswordField();
+        jLabel7 = new javax.swing.JLabel();
+        cboRol = new javax.swing.JComboBox<>();
+        jLabel8 = new javax.swing.JLabel();
+        txtCip = new javax.swing.JTextField();
+        jLabel9 = new javax.swing.JLabel();
+        cboProyecto = new javax.swing.JComboBox<>();
+        btnRegistrar = new javax.swing.JButton();
+        btnModificar = new javax.swing.JButton();
+        btnEliminar = new javax.swing.JButton();
+        btnLimpiar = new javax.swing.JButton();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        tabla = new javax.swing.JTable();
+
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        getContentPane().setLayout(null);
+
+        jLabel1.setText("DATOS DEL EMPLEADO");
+
+        getContentPane().add(jLabel1);
+        jLabel1.setBounds(20, 10, 300, 20);
+
+        jLabel2.setText("DNI:");
+
+        getContentPane().add(jLabel2);
+        jLabel2.setBounds(20, 40, 170, 25);
+
+
+        getContentPane().add(txtDni);
+        txtDni.setBounds(200, 40, 220, 25);
+
+        jLabel3.setText("Nombres:");
+
+        getContentPane().add(jLabel3);
+        jLabel3.setBounds(20, 70, 170, 25);
+
+
+        getContentPane().add(txtNombres);
+        txtNombres.setBounds(200, 70, 220, 25);
+
+        jLabel4.setText("Apellidos:");
+
+        getContentPane().add(jLabel4);
+        jLabel4.setBounds(20, 100, 170, 25);
+
+
+        getContentPane().add(txtApellidos);
+        txtApellidos.setBounds(200, 100, 220, 25);
+
+        jLabel5.setText("Usuario:");
+
+        getContentPane().add(jLabel5);
+        jLabel5.setBounds(20, 130, 170, 25);
+
+
+        getContentPane().add(txtUsuario);
+        txtUsuario.setBounds(200, 130, 220, 25);
+
+        jLabel6.setText("Contraseña:");
+
+        getContentPane().add(jLabel6);
+        jLabel6.setBounds(20, 160, 170, 25);
+
+
+        getContentPane().add(txtContrasena);
+        txtContrasena.setBounds(200, 160, 220, 25);
+
+        jLabel7.setText("Rol:");
+
+        getContentPane().add(jLabel7);
+        jLabel7.setBounds(20, 190, 170, 25);
+
+        cboRol.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Administrador", "Asesor Inmobiliario", "Ingeniero Residente" }));
+        cboRol.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                cboRolActionPerformed(evt);
+            }
+        });
+
+        getContentPane().add(cboRol);
+        cboRol.setBounds(200, 190, 220, 25);
+
+        jLabel8.setText("N° de colegiatura (CIP):");
+
+        getContentPane().add(jLabel8);
+        jLabel8.setBounds(20, 220, 170, 25);
+
+
+        getContentPane().add(txtCip);
+        txtCip.setBounds(200, 220, 220, 25);
+
+        jLabel9.setText("Proyecto a cargo:");
+
+        getContentPane().add(jLabel9);
+        jLabel9.setBounds(20, 250, 170, 25);
+
+
+        getContentPane().add(cboProyecto);
+        cboProyecto.setBounds(200, 250, 220, 25);
+
+        btnRegistrar.setText("Registrar");
+        btnRegistrar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnRegistrarActionPerformed(evt);
+            }
+        });
+
+        getContentPane().add(btnRegistrar);
+        btnRegistrar.setBounds(200, 290, 100, 28);
+
+        btnModificar.setText("Modificar");
+        btnModificar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnModificarActionPerformed(evt);
+            }
+        });
+
+        getContentPane().add(btnModificar);
+        btnModificar.setBounds(310, 290, 100, 28);
+
+        btnEliminar.setText("Eliminar");
+        btnEliminar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnEliminarActionPerformed(evt);
+            }
+        });
+
+        getContentPane().add(btnEliminar);
+        btnEliminar.setBounds(420, 290, 100, 28);
+
+        btnLimpiar.setText("Limpiar");
+        btnLimpiar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnLimpiarActionPerformed(evt);
+            }
+        });
+
+        getContentPane().add(btnLimpiar);
+        btnLimpiar.setBounds(530, 290, 100, 28);
+
+        tabla.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+
+            },
+            new String [] {
+                "DNI", "Nombres", "Apellidos", "Usuario", "Rol", "CIP", "Proyecto"
+            }
+        ));
+        tabla.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                tablaMouseClicked(evt);
+            }
+        });
+        jScrollPane1.setViewportView(tabla);
+
+        getContentPane().add(jScrollPane1);
+        jScrollPane1.setBounds(20, 330, 895, 220);
+
+    }// </editor-fold>//GEN-END:initComponents
+
+    private void cboRolActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cboRolActionPerformed
+        activarIngeniero();
+    }//GEN-LAST:event_cboRolActionPerformed
+
+    private void btnRegistrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRegistrarActionPerformed
+        registrar();
+    }//GEN-LAST:event_btnRegistrarActionPerformed
+
+    private void btnModificarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnModificarActionPerformed
+        modificar();
+    }//GEN-LAST:event_btnModificarActionPerformed
+
+    private void btnEliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEliminarActionPerformed
+        eliminar();
+    }//GEN-LAST:event_btnEliminarActionPerformed
+
+    private void btnLimpiarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLimpiarActionPerformed
+        limpiar();
+    }//GEN-LAST:event_btnLimpiarActionPerformed
+
+    private void tablaMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tablaMouseClicked
+        seleccionarFila();
+    }//GEN-LAST:event_tablaMouseClicked
 
     private boolean esIngeniero() {
         return cboRol.getSelectedIndex() == 2;
@@ -257,4 +394,30 @@ public class VentanaEmpleados extends VentanaBase {
             modelo.addRow(new Object[]{e.getDni(), e.getNombres(), e.getApellidos(), e.getUsuario(), e.getRol(), cip, proyecto});
         }
     }
+
+    // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnEliminar;
+    private javax.swing.JButton btnLimpiar;
+    private javax.swing.JButton btnModificar;
+    private javax.swing.JButton btnRegistrar;
+    private javax.swing.JComboBox<Proyecto> cboProyecto;
+    private javax.swing.JComboBox<String> cboRol;
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel2;
+    private javax.swing.JLabel jLabel3;
+    private javax.swing.JLabel jLabel4;
+    private javax.swing.JLabel jLabel5;
+    private javax.swing.JLabel jLabel6;
+    private javax.swing.JLabel jLabel7;
+    private javax.swing.JLabel jLabel8;
+    private javax.swing.JLabel jLabel9;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JTable tabla;
+    private javax.swing.JTextField txtApellidos;
+    private javax.swing.JTextField txtCip;
+    private javax.swing.JPasswordField txtContrasena;
+    private javax.swing.JTextField txtDni;
+    private javax.swing.JTextField txtNombres;
+    private javax.swing.JTextField txtUsuario;
+    // End of variables declaration//GEN-END:variables
 }

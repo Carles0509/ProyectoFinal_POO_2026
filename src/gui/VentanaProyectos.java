@@ -30,161 +30,411 @@ import personas.IngenieroResidente;
  * @author Luciano
  */
 public class VentanaProyectos extends VentanaBase {
-    private JTextField txtCodigoPr = new JTextField(10);
-    private JTextField txtNombrePr = new JTextField(10);
-    private JTextField txtDireccion = new JTextField(10);
-    private JTextField txtDistrito = new JTextField(10);
-    private JTextField txtTorres = new JTextField(10);
-    private JTextField txtPisos = new JTextField(10);
-    private JComboBox<Integer> cboDia = new JComboBox<>();
-    private JComboBox<Integer> cboMes = new JComboBox<>();
-    private JComboBox<Integer> cboAnio = new JComboBox<>();
-    private JButton btnRegistrarPr = new JButton("Registrar");
-    private JButton btnModificarPr = new JButton("Modificar");
-    private JButton btnEliminarPr = new JButton("Eliminar");
-    private JButton btnLimpiarPr = new JButton("Limpiar");
     private DefaultTableModel modeloPr;
-    private JTable tablaPr;
     private String proyectoSeleccionado = null;
-
-    private JComboBox<Proyecto> cboProyecto = new JComboBox<>();
-    private JTextField txtCodigoUn = new JTextField(8);
-    private JTextField txtTorre = new JTextField(8);
-    private JTextField txtPiso = new JTextField(8);
-    private JTextField txtAreaTechada = new JTextField(8);
-    private JTextField txtAreaLibre = new JTextField(8);
-    private JTextField txtDormitorios = new JTextField(8);
-    private JComboBox<String> cboVista = new JComboBox<>(new String[]{"Exterior", "Interior"});
-    private JTextField txtPrecioM2 = new JTextField(8);
-    private JComboBox<String> cboTipo = new JComboBox<>(new String[]{"Flat", "Dúplex", "Penthouse"});
-    private JButton btnRegistrarUn = new JButton("Registrar");
-    private JButton btnModificarUn = new JButton("Modificar");
-    private JButton btnEliminarUn = new JButton("Eliminar");
-    private JButton btnLimpiarUn = new JButton("Limpiar");
     private DefaultTableModel modeloUn;
-    private JTable tablaUn;
     private UnidadesInmobiliarias unidadSeleccionada = null;
 
     public VentanaProyectos(Sistema sistema) {
         super("Gestión de Proyectos y Unidades", 1150, 750, sistema);
-        setLayout(new GridLayout(2, 1, 10, 10));
-
+        initComponents();
+        modeloPr = (DefaultTableModel) tablaPr.getModel();
+        modeloUn = (DefaultTableModel) tablaUn.getModel();
         for (int i = 1; i <= 31; i++) cboDia.addItem(i);
         for (int i = 1; i <= 12; i++) cboMes.addItem(i);
         for (int i = 2026; i <= 2035; i++) cboAnio.addItem(i);
-
-        add(crearPanelProyectos());
-        add(crearPanelUnidades());
-
-        btnRegistrarPr.addActionListener(e -> registrarProyecto());
-        btnModificarPr.addActionListener(e -> modificarProyecto());
-        btnEliminarPr.addActionListener(e -> eliminarProyecto());
-        btnLimpiarPr.addActionListener(e -> limpiarProyecto());
-        btnRegistrarUn.addActionListener(e -> registrarUnidad());
-        btnModificarUn.addActionListener(e -> modificarUnidad());
-        btnEliminarUn.addActionListener(e -> eliminarUnidad());
-        btnLimpiarUn.addActionListener(e -> limpiarUnidad());
-
-        tablaPr.addMouseListener(new MouseAdapter() {
-            @Override
-            public void mouseClicked(MouseEvent e) {
-                seleccionarProyecto();
-            }
-        });
-        tablaUn.addMouseListener(new MouseAdapter() {
-            @Override
-            public void mouseClicked(MouseEvent e) {
-                seleccionarUnidad();
-            }
-        });
-
         actualizarProyectos();
         actualizarUnidades();
     }
 
-    private JPanel crearPanelProyectos() {
-        JPanel form = new JPanel(new GridLayout(7, 2, 5, 5));
-        form.add(new JLabel("Código:"));
-        form.add(txtCodigoPr);
-        form.add(new JLabel("Nombre del condominio:"));
-        form.add(txtNombrePr);
-        form.add(new JLabel("Dirección:"));
-        form.add(txtDireccion);
-        form.add(new JLabel("Distrito:"));
-        form.add(txtDistrito);
-        form.add(new JLabel("Cantidad de torres:"));
-        form.add(txtTorres);
-        form.add(new JLabel("Cantidad de pisos:"));
-        form.add(txtPisos);
-        form.add(new JLabel("Entrega estimada (d/m/a):"));
-        JPanel fecha = new JPanel(new GridLayout(1, 3, 2, 2));
-        fecha.add(cboDia);
-        fecha.add(cboMes);
-        fecha.add(cboAnio);
-        form.add(fecha);
+    @SuppressWarnings("unchecked")
+    // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
+    private void initComponents() {
 
-        JPanel botones = new JPanel(new FlowLayout());
-        botones.add(btnRegistrarPr);
-        botones.add(btnModificarPr);
-        botones.add(btnEliminarPr);
-        botones.add(btnLimpiarPr);
+        jLabel1 = new javax.swing.JLabel();
+        jLabel2 = new javax.swing.JLabel();
+        txtCodigoPr = new javax.swing.JTextField();
+        jLabel3 = new javax.swing.JLabel();
+        txtNombrePr = new javax.swing.JTextField();
+        jLabel4 = new javax.swing.JLabel();
+        txtDireccion = new javax.swing.JTextField();
+        jLabel5 = new javax.swing.JLabel();
+        txtDistrito = new javax.swing.JTextField();
+        jLabel6 = new javax.swing.JLabel();
+        txtTorres = new javax.swing.JTextField();
+        jLabel7 = new javax.swing.JLabel();
+        txtPisos = new javax.swing.JTextField();
+        jLabel8 = new javax.swing.JLabel();
+        cboDia = new javax.swing.JComboBox<>();
+        cboMes = new javax.swing.JComboBox<>();
+        cboAnio = new javax.swing.JComboBox<>();
+        btnRegistrarPr = new javax.swing.JButton();
+        btnModificarPr = new javax.swing.JButton();
+        btnEliminarPr = new javax.swing.JButton();
+        btnLimpiarPr = new javax.swing.JButton();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        tablaPr = new javax.swing.JTable();
+        jLabel9 = new javax.swing.JLabel();
+        jLabel10 = new javax.swing.JLabel();
+        cboProyecto = new javax.swing.JComboBox<>();
+        jLabel11 = new javax.swing.JLabel();
+        txtCodigoUn = new javax.swing.JTextField();
+        jLabel12 = new javax.swing.JLabel();
+        txtTorre = new javax.swing.JTextField();
+        jLabel13 = new javax.swing.JLabel();
+        txtPiso = new javax.swing.JTextField();
+        jLabel14 = new javax.swing.JLabel();
+        txtAreaTechada = new javax.swing.JTextField();
+        jLabel15 = new javax.swing.JLabel();
+        txtAreaLibre = new javax.swing.JTextField();
+        jLabel16 = new javax.swing.JLabel();
+        txtDormitorios = new javax.swing.JTextField();
+        jLabel17 = new javax.swing.JLabel();
+        cboVista = new javax.swing.JComboBox<>();
+        jLabel18 = new javax.swing.JLabel();
+        txtPrecioM2 = new javax.swing.JTextField();
+        jLabel19 = new javax.swing.JLabel();
+        cboTipo = new javax.swing.JComboBox<>();
+        btnRegistrarUn = new javax.swing.JButton();
+        btnModificarUn = new javax.swing.JButton();
+        btnEliminarUn = new javax.swing.JButton();
+        btnLimpiarUn = new javax.swing.JButton();
+        jScrollPane2 = new javax.swing.JScrollPane();
+        tablaUn = new javax.swing.JTable();
 
-        JPanel izquierda = new JPanel(new BorderLayout());
-        izquierda.add(form, BorderLayout.NORTH);
-        izquierda.add(botones, BorderLayout.SOUTH);
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        getContentPane().setLayout(null);
 
-        modeloPr = new DefaultTableModel(new String[]{"Código", "Nombre", "Dirección", "Distrito", "Torres", "Pisos", "Entrega estimada", "Unidades"}, 0);
-        tablaPr = new JTable(modeloPr);
+        jLabel1.setText("PROYECTOS");
 
-        JPanel panel = new JPanel(new BorderLayout(10, 10));
-        panel.setBorder(BorderFactory.createTitledBorder("Proyectos"));
-        panel.add(izquierda, BorderLayout.WEST);
-        panel.add(new JScrollPane(tablaPr), BorderLayout.CENTER);
-        return panel;
-    }
+        getContentPane().add(jLabel1);
+        jLabel1.setBounds(20, 10, 300, 20);
 
-    private JPanel crearPanelUnidades() {
-        JPanel form = new JPanel(new GridLayout(10, 2, 5, 5));
-        form.add(new JLabel("Proyecto:"));
-        form.add(cboProyecto);
-        form.add(new JLabel("Código:"));
-        form.add(txtCodigoUn);
-        form.add(new JLabel("Torre (letra):"));
-        form.add(txtTorre);
-        form.add(new JLabel("Piso:"));
-        form.add(txtPiso);
-        form.add(new JLabel("Área techada (m²):"));
-        form.add(txtAreaTechada);
-        form.add(new JLabel("Área libre (m²):"));
-        form.add(txtAreaLibre);
-        form.add(new JLabel("Dormitorios:"));
-        form.add(txtDormitorios);
-        form.add(new JLabel("Vista:"));
-        form.add(cboVista);
-        form.add(new JLabel("Precio base por m² (S/):"));
-        form.add(txtPrecioM2);
-        form.add(new JLabel("Tipo:"));
-        form.add(cboTipo);
+        jLabel2.setText("Código:");
 
-        JPanel botones = new JPanel(new FlowLayout());
-        botones.add(btnRegistrarUn);
-        botones.add(btnModificarUn);
-        botones.add(btnEliminarUn);
-        botones.add(btnLimpiarUn);
+        getContentPane().add(jLabel2);
+        jLabel2.setBounds(20, 40, 170, 25);
 
-        JPanel izquierda = new JPanel(new BorderLayout());
-        izquierda.add(form, BorderLayout.NORTH);
-        izquierda.add(botones, BorderLayout.SOUTH);
 
-        modeloUn = new DefaultTableModel(new String[]{"Proyecto", "Código", "Tipo", "Torre", "Piso", "Á. techada", "Á. libre", "Dorm.", "Vista", "Precio m²", "Precio total", "Estado"}, 0);
-        tablaUn = new JTable(modeloUn);
+        getContentPane().add(txtCodigoPr);
+        txtCodigoPr.setBounds(195, 40, 220, 25);
 
-        JPanel panel = new JPanel(new BorderLayout(10, 10));
-        panel.setBorder(BorderFactory.createTitledBorder("Unidades inmobiliarias"));
-        panel.add(new JScrollPane(izquierda), BorderLayout.WEST);
-        panel.add(new JScrollPane(tablaUn), BorderLayout.CENTER);
-        return panel;
-    }
+        jLabel3.setText("Nombre del condominio:");
+
+        getContentPane().add(jLabel3);
+        jLabel3.setBounds(20, 70, 170, 25);
+
+
+        getContentPane().add(txtNombrePr);
+        txtNombrePr.setBounds(195, 70, 220, 25);
+
+        jLabel4.setText("Dirección:");
+
+        getContentPane().add(jLabel4);
+        jLabel4.setBounds(20, 100, 170, 25);
+
+
+        getContentPane().add(txtDireccion);
+        txtDireccion.setBounds(195, 100, 220, 25);
+
+        jLabel5.setText("Distrito:");
+
+        getContentPane().add(jLabel5);
+        jLabel5.setBounds(20, 130, 170, 25);
+
+
+        getContentPane().add(txtDistrito);
+        txtDistrito.setBounds(195, 130, 220, 25);
+
+        jLabel6.setText("Cantidad de torres:");
+
+        getContentPane().add(jLabel6);
+        jLabel6.setBounds(20, 160, 170, 25);
+
+
+        getContentPane().add(txtTorres);
+        txtTorres.setBounds(195, 160, 220, 25);
+
+        jLabel7.setText("Cantidad de pisos:");
+
+        getContentPane().add(jLabel7);
+        jLabel7.setBounds(20, 190, 170, 25);
+
+
+        getContentPane().add(txtPisos);
+        txtPisos.setBounds(195, 190, 220, 25);
+
+        jLabel8.setText("Entrega estimada (d/m/a):");
+
+        getContentPane().add(jLabel8);
+        jLabel8.setBounds(20, 220, 170, 25);
+
+
+        getContentPane().add(cboDia);
+        cboDia.setBounds(195, 220, 65, 25);
+
+
+        getContentPane().add(cboMes);
+        cboMes.setBounds(265, 220, 65, 25);
+
+
+        getContentPane().add(cboAnio);
+        cboAnio.setBounds(335, 220, 80, 25);
+
+        btnRegistrarPr.setText("Registrar");
+        btnRegistrarPr.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnRegistrarPrActionPerformed(evt);
+            }
+        });
+
+        getContentPane().add(btnRegistrarPr);
+        btnRegistrarPr.setBounds(20, 255, 95, 28);
+
+        btnModificarPr.setText("Modificar");
+        btnModificarPr.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnModificarPrActionPerformed(evt);
+            }
+        });
+
+        getContentPane().add(btnModificarPr);
+        btnModificarPr.setBounds(120, 255, 95, 28);
+
+        btnEliminarPr.setText("Eliminar");
+        btnEliminarPr.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnEliminarPrActionPerformed(evt);
+            }
+        });
+
+        getContentPane().add(btnEliminarPr);
+        btnEliminarPr.setBounds(220, 255, 95, 28);
+
+        btnLimpiarPr.setText("Limpiar");
+        btnLimpiarPr.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnLimpiarPrActionPerformed(evt);
+            }
+        });
+
+        getContentPane().add(btnLimpiarPr);
+        btnLimpiarPr.setBounds(320, 255, 95, 28);
+
+        tablaPr.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+
+            },
+            new String [] {
+                "Código", "Nombre", "Dirección", "Distrito", "Torres", "Pisos", "Entrega estimada", "Unidades"
+            }
+        ));
+        tablaPr.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                tablaPrMouseClicked(evt);
+            }
+        });
+        jScrollPane1.setViewportView(tablaPr);
+
+        getContentPane().add(jScrollPane1);
+        jScrollPane1.setBounds(440, 40, 680, 243);
+
+        jLabel9.setText("UNIDADES INMOBILIARIAS");
+
+        getContentPane().add(jLabel9);
+        jLabel9.setBounds(20, 300, 300, 20);
+
+        jLabel10.setText("Proyecto:");
+
+        getContentPane().add(jLabel10);
+        jLabel10.setBounds(20, 330, 170, 25);
+
+
+        getContentPane().add(cboProyecto);
+        cboProyecto.setBounds(195, 330, 220, 25);
+
+        jLabel11.setText("Código:");
+
+        getContentPane().add(jLabel11);
+        jLabel11.setBounds(20, 360, 170, 25);
+
+
+        getContentPane().add(txtCodigoUn);
+        txtCodigoUn.setBounds(195, 360, 220, 25);
+
+        jLabel12.setText("Torre (letra):");
+
+        getContentPane().add(jLabel12);
+        jLabel12.setBounds(20, 390, 170, 25);
+
+
+        getContentPane().add(txtTorre);
+        txtTorre.setBounds(195, 390, 220, 25);
+
+        jLabel13.setText("Piso:");
+
+        getContentPane().add(jLabel13);
+        jLabel13.setBounds(20, 420, 170, 25);
+
+
+        getContentPane().add(txtPiso);
+        txtPiso.setBounds(195, 420, 220, 25);
+
+        jLabel14.setText("Área techada (m²):");
+
+        getContentPane().add(jLabel14);
+        jLabel14.setBounds(20, 450, 170, 25);
+
+
+        getContentPane().add(txtAreaTechada);
+        txtAreaTechada.setBounds(195, 450, 220, 25);
+
+        jLabel15.setText("Área libre (m²):");
+
+        getContentPane().add(jLabel15);
+        jLabel15.setBounds(20, 480, 170, 25);
+
+
+        getContentPane().add(txtAreaLibre);
+        txtAreaLibre.setBounds(195, 480, 220, 25);
+
+        jLabel16.setText("Dormitorios:");
+
+        getContentPane().add(jLabel16);
+        jLabel16.setBounds(20, 510, 170, 25);
+
+
+        getContentPane().add(txtDormitorios);
+        txtDormitorios.setBounds(195, 510, 220, 25);
+
+        jLabel17.setText("Vista:");
+
+        getContentPane().add(jLabel17);
+        jLabel17.setBounds(20, 540, 170, 25);
+
+        cboVista.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Exterior", "Interior" }));
+
+        getContentPane().add(cboVista);
+        cboVista.setBounds(195, 540, 220, 25);
+
+        jLabel18.setText("Precio base por m² (S/):");
+
+        getContentPane().add(jLabel18);
+        jLabel18.setBounds(20, 570, 170, 25);
+
+
+        getContentPane().add(txtPrecioM2);
+        txtPrecioM2.setBounds(195, 570, 220, 25);
+
+        jLabel19.setText("Tipo:");
+
+        getContentPane().add(jLabel19);
+        jLabel19.setBounds(20, 600, 170, 25);
+
+        cboTipo.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Flat", "Dúplex", "Penthouse" }));
+
+        getContentPane().add(cboTipo);
+        cboTipo.setBounds(195, 600, 220, 25);
+
+        btnRegistrarUn.setText("Registrar");
+        btnRegistrarUn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnRegistrarUnActionPerformed(evt);
+            }
+        });
+
+        getContentPane().add(btnRegistrarUn);
+        btnRegistrarUn.setBounds(20, 635, 95, 28);
+
+        btnModificarUn.setText("Modificar");
+        btnModificarUn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnModificarUnActionPerformed(evt);
+            }
+        });
+
+        getContentPane().add(btnModificarUn);
+        btnModificarUn.setBounds(120, 635, 95, 28);
+
+        btnEliminarUn.setText("Eliminar");
+        btnEliminarUn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnEliminarUnActionPerformed(evt);
+            }
+        });
+
+        getContentPane().add(btnEliminarUn);
+        btnEliminarUn.setBounds(220, 635, 95, 28);
+
+        btnLimpiarUn.setText("Limpiar");
+        btnLimpiarUn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnLimpiarUnActionPerformed(evt);
+            }
+        });
+
+        getContentPane().add(btnLimpiarUn);
+        btnLimpiarUn.setBounds(320, 635, 95, 28);
+
+        tablaUn.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+
+            },
+            new String [] {
+                "Proyecto", "Código", "Tipo", "Torre", "Piso", "Á. techada", "Á. libre", "Dorm.", "Vista", "Precio m²", "Precio total", "Estado"
+            }
+        ));
+        tablaUn.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                tablaUnMouseClicked(evt);
+            }
+        });
+        jScrollPane2.setViewportView(tablaUn);
+
+        getContentPane().add(jScrollPane2);
+        jScrollPane2.setBounds(440, 330, 680, 333);
+
+    }// </editor-fold>//GEN-END:initComponents
+
+    private void btnRegistrarPrActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRegistrarPrActionPerformed
+        registrarProyecto();
+    }//GEN-LAST:event_btnRegistrarPrActionPerformed
+
+    private void btnModificarPrActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnModificarPrActionPerformed
+        modificarProyecto();
+    }//GEN-LAST:event_btnModificarPrActionPerformed
+
+    private void btnEliminarPrActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEliminarPrActionPerformed
+        eliminarProyecto();
+    }//GEN-LAST:event_btnEliminarPrActionPerformed
+
+    private void btnLimpiarPrActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLimpiarPrActionPerformed
+        limpiarProyecto();
+    }//GEN-LAST:event_btnLimpiarPrActionPerformed
+
+    private void tablaPrMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tablaPrMouseClicked
+        seleccionarProyecto();
+    }//GEN-LAST:event_tablaPrMouseClicked
+
+    private void btnRegistrarUnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRegistrarUnActionPerformed
+        registrarUnidad();
+    }//GEN-LAST:event_btnRegistrarUnActionPerformed
+
+    private void btnModificarUnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnModificarUnActionPerformed
+        modificarUnidad();
+    }//GEN-LAST:event_btnModificarUnActionPerformed
+
+    private void btnEliminarUnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEliminarUnActionPerformed
+        eliminarUnidad();
+    }//GEN-LAST:event_btnEliminarUnActionPerformed
+
+    private void btnLimpiarUnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLimpiarUnActionPerformed
+        limpiarUnidad();
+    }//GEN-LAST:event_btnLimpiarUnActionPerformed
+
+    private void tablaUnMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tablaUnMouseClicked
+        seleccionarUnidad();
+    }//GEN-LAST:event_tablaUnMouseClicked
 
     private Proyecto leerProyecto() {
         String codigo = txtCodigoPr.getText().trim();
@@ -460,4 +710,57 @@ public class VentanaProyectos extends VentanaBase {
                 String.format("%.2f", u.getPrecioBaseM2()), String.format("%.2f", u.calcularPrecio()), u.getEstado()});
         }
     }
+
+    // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnEliminarPr;
+    private javax.swing.JButton btnEliminarUn;
+    private javax.swing.JButton btnLimpiarPr;
+    private javax.swing.JButton btnLimpiarUn;
+    private javax.swing.JButton btnModificarPr;
+    private javax.swing.JButton btnModificarUn;
+    private javax.swing.JButton btnRegistrarPr;
+    private javax.swing.JButton btnRegistrarUn;
+    private javax.swing.JComboBox<Integer> cboAnio;
+    private javax.swing.JComboBox<Integer> cboDia;
+    private javax.swing.JComboBox<Integer> cboMes;
+    private javax.swing.JComboBox<Proyecto> cboProyecto;
+    private javax.swing.JComboBox<String> cboTipo;
+    private javax.swing.JComboBox<String> cboVista;
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel10;
+    private javax.swing.JLabel jLabel11;
+    private javax.swing.JLabel jLabel12;
+    private javax.swing.JLabel jLabel13;
+    private javax.swing.JLabel jLabel14;
+    private javax.swing.JLabel jLabel15;
+    private javax.swing.JLabel jLabel16;
+    private javax.swing.JLabel jLabel17;
+    private javax.swing.JLabel jLabel18;
+    private javax.swing.JLabel jLabel19;
+    private javax.swing.JLabel jLabel2;
+    private javax.swing.JLabel jLabel3;
+    private javax.swing.JLabel jLabel4;
+    private javax.swing.JLabel jLabel5;
+    private javax.swing.JLabel jLabel6;
+    private javax.swing.JLabel jLabel7;
+    private javax.swing.JLabel jLabel8;
+    private javax.swing.JLabel jLabel9;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JScrollPane jScrollPane2;
+    private javax.swing.JTable tablaPr;
+    private javax.swing.JTable tablaUn;
+    private javax.swing.JTextField txtAreaLibre;
+    private javax.swing.JTextField txtAreaTechada;
+    private javax.swing.JTextField txtCodigoPr;
+    private javax.swing.JTextField txtCodigoUn;
+    private javax.swing.JTextField txtDireccion;
+    private javax.swing.JTextField txtDistrito;
+    private javax.swing.JTextField txtDormitorios;
+    private javax.swing.JTextField txtNombrePr;
+    private javax.swing.JTextField txtPiso;
+    private javax.swing.JTextField txtPisos;
+    private javax.swing.JTextField txtPrecioM2;
+    private javax.swing.JTextField txtTorre;
+    private javax.swing.JTextField txtTorres;
+    // End of variables declaration//GEN-END:variables
 }

@@ -30,39 +30,120 @@ public class VistaTorrePiso extends VentanaBase {
     private Color colorVendida = new Color(235, 110, 100);
     private Color colorEntregada = new Color(110, 160, 230);
 
-    private JComboBox<Proyecto> cboProyecto = new JComboBox<>();
-    private JButton btnActualizar = new JButton("Actualizar");
-    private JLabel lblResumen = new JLabel(" ");
-    private JPanel panelTorres = new JPanel();
-
     public VistaTorrePiso(Sistema sistema) {
         super("Vista por Torre y Piso", 1000, 650, sistema);
-
+        initComponents();
+        pintarMuestra(lblDisponible, colorDisponible);
+        pintarMuestra(lblSeparada, colorSeparada);
+        pintarMuestra(lblVendida, colorVendida);
+        pintarMuestra(lblEntregada, colorEntregada);
         for (int i = 0; i < sistema.getProyectos().getCantidadProyectos(); i++) {
             cboProyecto.addItem(sistema.getProyectos().obtenerProyecto(i));
         }
-
-        JPanel superior = new JPanel(new FlowLayout(FlowLayout.LEFT));
-        superior.add(new JLabel("Proyecto:"));
-        superior.add(cboProyecto);
-        superior.add(btnActualizar);
-        superior.add(lblResumen);
-        add(superior, BorderLayout.NORTH);
-
-        add(new JScrollPane(panelTorres), BorderLayout.CENTER);
-
-        JPanel leyenda = new JPanel(new FlowLayout(FlowLayout.CENTER, 15, 5));
-        leyenda.add(new JLabel("Leyenda:"));
-        leyenda.add(crearMuestra("Disponible", colorDisponible));
-        leyenda.add(crearMuestra("Separada", colorSeparada));
-        leyenda.add(crearMuestra("Vendida", colorVendida));
-        leyenda.add(crearMuestra("Entregada", colorEntregada));
-        leyenda.add(new JLabel("(clic en una unidad para ver su detalle)"));
-        add(leyenda, BorderLayout.SOUTH);
-
-        cboProyecto.addActionListener(e -> dibujar());
-        btnActualizar.addActionListener(e -> dibujar());
         dibujar();
+    }
+
+    @SuppressWarnings("unchecked")
+    // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
+    private void initComponents() {
+
+        jLabel1 = new javax.swing.JLabel();
+        cboProyecto = new javax.swing.JComboBox<>();
+        btnActualizar = new javax.swing.JButton();
+        lblResumen = new javax.swing.JLabel();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        panelTorres = new javax.swing.JPanel();
+        jLabel2 = new javax.swing.JLabel();
+        lblDisponible = new javax.swing.JLabel();
+        lblSeparada = new javax.swing.JLabel();
+        lblVendida = new javax.swing.JLabel();
+        lblEntregada = new javax.swing.JLabel();
+        jLabel3 = new javax.swing.JLabel();
+
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        getContentPane().setLayout(null);
+
+        jLabel1.setText("Proyecto:");
+
+        getContentPane().add(jLabel1);
+        jLabel1.setBounds(20, 12, 70, 25);
+
+        cboProyecto.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                cboProyectoActionPerformed(evt);
+            }
+        });
+
+        getContentPane().add(cboProyecto);
+        cboProyecto.setBounds(90, 12, 300, 25);
+
+        btnActualizar.setText("Actualizar");
+        btnActualizar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnActualizarActionPerformed(evt);
+            }
+        });
+
+        getContentPane().add(btnActualizar);
+        btnActualizar.setBounds(400, 12, 110, 28);
+
+        lblResumen.setText(" ");
+
+        getContentPane().add(lblResumen);
+        lblResumen.setBounds(520, 12, 450, 25);
+
+        panelTorres.setLayout(null);
+
+        jScrollPane1.setViewportView(panelTorres);
+
+        getContentPane().add(jScrollPane1);
+        jScrollPane1.setBounds(20, 45, 955, 520);
+
+        jLabel2.setText("Leyenda:");
+
+        getContentPane().add(jLabel2);
+        jLabel2.setBounds(20, 575, 60, 25);
+
+        lblDisponible.setText("Disponible");
+
+        getContentPane().add(lblDisponible);
+        lblDisponible.setBounds(85, 575, 95, 22);
+
+        lblSeparada.setText("Separada");
+
+        getContentPane().add(lblSeparada);
+        lblSeparada.setBounds(185, 575, 95, 22);
+
+        lblVendida.setText("Vendida");
+
+        getContentPane().add(lblVendida);
+        lblVendida.setBounds(285, 575, 95, 22);
+
+        lblEntregada.setText("Entregada");
+
+        getContentPane().add(lblEntregada);
+        lblEntregada.setBounds(385, 575, 95, 22);
+
+        jLabel3.setText("(clic en una unidad para ver su detalle)");
+
+        getContentPane().add(jLabel3);
+        jLabel3.setBounds(490, 575, 350, 22);
+
+    }// </editor-fold>//GEN-END:initComponents
+
+    private void cboProyectoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cboProyectoActionPerformed
+        dibujar();
+    }//GEN-LAST:event_cboProyectoActionPerformed
+
+    private void btnActualizarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnActualizarActionPerformed
+        dibujar();
+    }//GEN-LAST:event_btnActualizarActionPerformed
+
+    private void pintarMuestra(JLabel muestra, Color color) {
+        muestra.setHorizontalAlignment(SwingConstants.CENTER);
+        muestra.setOpaque(true);
+        muestra.setBackground(color);
+        muestra.setBorder(BorderFactory.createLineBorder(Color.DARK_GRAY));
     }
 
     private Color colorDeEstado(String estado) {
@@ -71,15 +152,6 @@ public class VistaTorrePiso extends VentanaBase {
         if (estado.equalsIgnoreCase("Vendida")) return colorVendida;
         if (estado.equalsIgnoreCase("Entregada")) return colorEntregada;
         return Color.LIGHT_GRAY;
-    }
-
-    private JLabel crearMuestra(String texto, Color color) {
-        JLabel muestra = new JLabel(texto, SwingConstants.CENTER);
-        muestra.setOpaque(true);
-        muestra.setBackground(color);
-        muestra.setPreferredSize(new Dimension(90, 22));
-        muestra.setBorder(BorderFactory.createLineBorder(Color.DARK_GRAY));
-        return muestra;
     }
 
     private void dibujar() {
@@ -154,4 +226,19 @@ public class VistaTorrePiso extends VentanaBase {
         }
         mostrarMensaje(texto);
     }
+
+    // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnActualizar;
+    private javax.swing.JComboBox<Proyecto> cboProyecto;
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel2;
+    private javax.swing.JLabel jLabel3;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JLabel lblDisponible;
+    private javax.swing.JLabel lblEntregada;
+    private javax.swing.JLabel lblResumen;
+    private javax.swing.JLabel lblSeparada;
+    private javax.swing.JLabel lblVendida;
+    private javax.swing.JPanel panelTorres;
+    // End of variables declaration//GEN-END:variables
 }
