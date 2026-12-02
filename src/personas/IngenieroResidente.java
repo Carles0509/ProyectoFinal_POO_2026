@@ -20,6 +20,19 @@ public class IngenieroResidente extends Empleado{
         this.proyecto = proyecto;
     }
     
+    public String getCip() {
+        return cip;
+    }
+    public void setCip(String cip) {
+        this.cip = cip;
+    }
+    public Proyecto getProyecto() {
+        return proyecto;
+    }
+    public void setProyecto(Proyecto proyecto) {
+        this.proyecto = proyecto;
+    }
+    
     @Override
     public String getRol() {
         return "ingeniero residente";
