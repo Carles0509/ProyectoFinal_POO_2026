@@ -23,6 +23,10 @@ import javax.swing.table.DefaultTableModel;
 import ventas.Adicional;
 import ventas.Paquete;
 
+/**
+ *
+ * @author Luciano
+ */
 public class VentanaAdicionales extends JFrame {
     private JTextField txtCodigo = new JTextField(10);
     private JTextField txtNombre = new JTextField(10);
@@ -48,7 +52,10 @@ public class VentanaAdicionales extends JFrame {
     private DefaultTableModel modeloPq;
     private JTable tablaPq;
 
-    public VentanaAdicionales() {
+    private Sistema sistema;
+
+    public VentanaAdicionales(Sistema sistema) {
+        this.sistema = sistema;
         setTitle("Gestión de Adicionales y Paquetes");
         setSize(1000, 700);
         setLocationRelativeTo(null);
@@ -58,8 +65,8 @@ public class VentanaAdicionales extends JFrame {
         add(crearPanelAdicionales());
         add(crearPanelPaquetes());
 
-        for (int i = 0; i < Sistema.proyectos.getCantidadProyectos(); i++) {
-            cboProyecto.addItem(Sistema.proyectos.obtenerProyecto(i).getCodigo());
+        for (int i = 0; i < sistema.getProyectos().getCantidadProyectos(); i++) {
+            cboProyecto.addItem(sistema.getProyectos().obtenerProyecto(i).getCodigo());
         }
 
         btnRegistrarAd.addActionListener(e -> registrarAdicional());
@@ -111,12 +118,7 @@ public class VentanaAdicionales extends JFrame {
         izquierda.add(form, BorderLayout.NORTH);
         izquierda.add(botones, BorderLayout.SOUTH);
 
-        modeloAd = new DefaultTableModel(new String[]{"Código", "Nombre", "Precio", "Disponibles", "Proyecto"}, 0) {
-            @Override
-            public boolean isCellEditable(int fila, int columna) {
-                return false;
-            }
-        };
+        modeloAd = new DefaultTableModel(new String[]{"Código", "Nombre", "Precio", "Disponibles", "Proyecto"}, 0);
         tablaAd = new JTable(modeloAd);
 
         JPanel panel = new JPanel(new BorderLayout(10, 10));
@@ -150,12 +152,7 @@ public class VentanaAdicionales extends JFrame {
         izquierda.add(scrollLista, BorderLayout.CENTER);
         izquierda.add(botones, BorderLayout.SOUTH);
 
-        modeloPq = new DefaultTableModel(new String[]{"Código", "Nombre", "Adicionales", "Precio normal", "Precio promocional"}, 0) {
-            @Override
-            public boolean isCellEditable(int fila, int columna) {
-                return false;
-            }
-        };
+        modeloPq = new DefaultTableModel(new String[]{"Código", "Nombre", "Adicionales", "Precio normal", "Precio promocional"}, 0);
         tablaPq = new JTable(modeloPq);
 
         JPanel panel = new JPanel(new BorderLayout(10, 10));
@@ -207,7 +204,7 @@ public class VentanaAdicionales extends JFrame {
     private void registrarAdicional() {
         Adicional a = leerAdicional();
         if (a == null) return;
-        String resultado = Sistema.adicionales.agregarAdicional(a);
+        String resultado = sistema.getAdicionales().agregarAdicional(a);
         mostrarResultado(resultado, "Adicional registrado correctamente");
         if (resultado.isEmpty()) {
             limpiarAdicional();
@@ -218,7 +215,7 @@ public class VentanaAdicionales extends JFrame {
     private void modificarAdicional() {
         Adicional a = leerAdicional();
         if (a == null) return;
-        String resultado = Sistema.adicionales.modificarAdicional(a.getCodigo(), a.getNombre(), a.getPrecio(), a.getCantidadDisponible(), a.getCodigoProyecto());
+        String resultado = sistema.getAdicionales().modificarAdicional(a.getCodigo(), a.getNombre(), a.getPrecio(), a.getCantidadDisponible(), a.getCodigoProyecto());
         mostrarResultado(resultado, "Adicional modificado correctamente");
         if (resultado.isEmpty()) {
             limpiarAdicional();
@@ -235,7 +232,7 @@ public class VentanaAdicionales extends JFrame {
         }
         int opcion = JOptionPane.showConfirmDialog(this, "¿Eliminar el adicional " + codigo + "?", "Confirmar", JOptionPane.YES_NO_OPTION);
         if (opcion != JOptionPane.YES_OPTION) return;
-        String resultado = Sistema.adicionales.eliminarAdicional(codigo);
+        String resultado = sistema.getAdicionales().eliminarAdicional(codigo);
         mostrarResultado(resultado, "Adicional eliminado");
         if (resultado.isEmpty()) {
             limpiarAdicional();
@@ -246,7 +243,7 @@ public class VentanaAdicionales extends JFrame {
     private void seleccionarAdicional() {
         int fila = tablaAd.getSelectedRow();
         if (fila == -1) return;
-        Adicional a = Sistema.adicionales.obtenerAdicional(fila);
+        Adicional a = sistema.getAdicionales().obtenerAdicional(fila);
         txtCodigo.setText(a.getCodigo());
         txtNombre.setText(a.getNombre());
         txtPrecio.setText(String.valueOf(a.getPrecio()));
@@ -265,8 +262,8 @@ public class VentanaAdicionales extends JFrame {
     private void actualizarAdicionales() {
         modeloAd.setRowCount(0);
         modeloLista.clear();
-        for (int i = 0; i < Sistema.adicionales.getCantidadAdicionales(); i++) {
-            Adicional a = Sistema.adicionales.obtenerAdicional(i);
+        for (int i = 0; i < sistema.getAdicionales().getCantidadAdicionales(); i++) {
+            Adicional a = sistema.getAdicionales().obtenerAdicional(i);
             modeloAd.addRow(new Object[]{a.getCodigo(), a.getNombre(), String.format("%.2f", a.getPrecio()), a.getCantidadDisponible(), a.getCodigoProyecto()});
             modeloLista.addElement(a);
         }
@@ -306,7 +303,7 @@ public class VentanaAdicionales extends JFrame {
         if (precio < 0) return;
         Paquete p = new Paquete(codigo, nombre, precio);
         p.agregarAdicional(adicionalesSeleccionados());
-        String resultado = Sistema.adicionales.agregarPaquete(p);
+        String resultado = sistema.getAdicionales().agregarPaquete(p);
         mostrarResultado(resultado, "Paquete registrado correctamente");
         if (resultado.isEmpty()) {
             limpiarPaquete();
@@ -322,7 +319,7 @@ public class VentanaAdicionales extends JFrame {
         }
         double precio = leerPrecioPaquete();
         if (precio < 0) return;
-        String resultado = Sistema.adicionales.modificarPaquete(codigo, txtNombrePq.getText().trim(), precio, adicionalesSeleccionados());
+        String resultado = sistema.getAdicionales().modificarPaquete(codigo, txtNombrePq.getText().trim(), precio, adicionalesSeleccionados());
         mostrarResultado(resultado, "Paquete modificado correctamente");
         if (resultado.isEmpty()) {
             limpiarPaquete();
@@ -338,7 +335,7 @@ public class VentanaAdicionales extends JFrame {
         }
         int opcion = JOptionPane.showConfirmDialog(this, "¿Eliminar el paquete " + codigo + "?", "Confirmar", JOptionPane.YES_NO_OPTION);
         if (opcion != JOptionPane.YES_OPTION) return;
-        String resultado = Sistema.adicionales.eliminarPaquete(codigo);
+        String resultado = sistema.getAdicionales().eliminarPaquete(codigo);
         mostrarResultado(resultado, "Paquete eliminado");
         if (resultado.isEmpty()) {
             limpiarPaquete();
@@ -349,7 +346,7 @@ public class VentanaAdicionales extends JFrame {
     private void seleccionarPaquete() {
         int fila = tablaPq.getSelectedRow();
         if (fila == -1) return;
-        Paquete p = Sistema.adicionales.obtenerPaquete(fila);
+        Paquete p = sistema.getAdicionales().obtenerPaquete(fila);
         txtCodigoPq.setText(p.getCodigo());
         txtNombrePq.setText(p.getNombre());
         txtPrecioPq.setText(String.valueOf(p.getPrecio()));
@@ -372,15 +369,16 @@ public class VentanaAdicionales extends JFrame {
 
     private void actualizarPaquetes() {
         modeloPq.setRowCount(0);
-        for (int i = 0; i < Sistema.adicionales.getCantidadPaquetes(); i++) {
-            Paquete p = Sistema.adicionales.obtenerPaquete(i);
+        for (int i = 0; i < sistema.getAdicionales().getCantidadPaquetes(); i++) {
+            Paquete p = sistema.getAdicionales().obtenerPaquete(i);
             modeloPq.addRow(new Object[]{p.getCodigo(), p.getNombre(), p.listaAdicionales(),
                 String.format("%.2f", p.precioSinPromocion()), String.format("%.2f", p.getPrecio())});
         }
     }
 
     public static void main(String[] args) {
-        Sistema.cargarDatosPrueba();
-        new VentanaAdicionales().setVisible(true);
+        Sistema sistema = new Sistema();
+        sistema.cargarDatosPrueba();
+        new VentanaAdicionales(sistema).setVisible(true);
     }
 }

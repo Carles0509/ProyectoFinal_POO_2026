@@ -1,5 +1,9 @@
 package ventas;
 
+/**
+ *
+ * @author Luciano
+ */
 public class Adicional implements ItemVendible {
     private String codigo;
     private String nombre;

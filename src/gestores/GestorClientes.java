@@ -2,6 +2,10 @@ package gestores;
 
 import personas.Cliente;
 
+/**
+ *
+ * @author Luciano
+ */
 public class GestorClientes {
     private Cliente[] clientes;
     private int cantidad;

@@ -7,16 +7,22 @@ import personas.Cliente;
 import ventas.ItemVendible;
 import ventas.Venta;
 
+/**
+ *
+ * @author Luciano
+ */
 public class GestorVentas {
-    public static final int DIAS_SEPARACION = 15;
-    public static final double PORCENTAJE_MAX_INGRESO = 0.30;
+    private final int DIAS_SEPARACION = 15;
+    private final double PORCENTAJE_MAX_INGRESO = 0.30;
 
     private Venta[] ventas;
     private int cantidad;
+    private int siguienteContrato;
 
     public GestorVentas() {
         ventas = new Venta[200];
         cantidad = 0;
+        siguienteContrato = 1;
     }
 
     public Venta buscarVentaActivaDeUnidad(UnidadesInmobiliarias unidad) {
@@ -45,7 +51,7 @@ public class GestorVentas {
 
         Venta otra = buscarVentaActivaDeUnidad(unidad);
         if (otra != null || !unidad.getEstado().equalsIgnoreCase("Disponible")) {
-            return "El departamento " + unidad.getCódigo() + " de la Torre " + unidad.getTorre()
+            return "El departamento " + unidad.getCodigo() + " de la Torre " + unidad.getTorre()
                     + " ya fue separado por otro cliente (estado: " + unidad.getEstado() + ")";
         }
 
@@ -81,7 +87,7 @@ public class GestorVentas {
         if (cantidad >= ventas.length) {
             return null;
         }
-        Venta v = new Venta(cliente, unidad, cuotaInicial, numeroCuotas, asesor);
+        Venta v = new Venta(siguienteContrato, cliente, unidad, cuotaInicial, numeroCuotas, asesor);
         for (int i = 0; i < nItems; i++) {
             v.agregarItem(items[i]);
             items[i].descontarStock();
@@ -89,6 +95,7 @@ public class GestorVentas {
         for (int i = 0; i < nCopropietarios; i++) {
             v.agregarCopropietario(copropietarios[i]);
         }
+        siguienteContrato++;
         v.generarCronograma();
         unidad.setEstado("Separada");
         ventas[cantidad] = v;

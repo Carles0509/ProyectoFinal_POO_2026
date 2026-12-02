@@ -2,6 +2,10 @@ package ventas;
 
 import java.time.LocalDate;
 
+/**
+ *
+ * @author Luciano
+ */
 public class Cuota {
     private int numero;
     private double monto;

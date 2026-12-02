@@ -14,44 +14,77 @@ import personas.Empleado;
 import ventas.Adicional;
 import ventas.Paquete;
 
+/**
+ *
+ * @author Luciano
+ */
 public class Sistema {
-    public static final double DESCUENTO_CONTADO = 0.05;
-    public static final double INICIAL_MIN_CONTADO = 0.20;
-    public static final double INICIAL_MIN_HIPOTECARIO = 0.10;
-    public static final double INICIAL_MIN_MIVIVIENDA = 0.075;
-    public static final double BONO_BUEN_PAGADOR = 25000;
-    public static final double VALOR_MAXIMO_MIVIVIENDA = 488800;
+    private double descuentoContado;
+    private double inicialMinContado;
+    private double inicialMinHipotecario;
+    private double inicialMinMivivienda;
+    private double bonoBuenPagador;
+    private double valorMaximoMivivienda;
 
-    public static GestorEmpleados empleados = new GestorEmpleados();
-    public static GestorProyectos proyectos = new GestorProyectos();
-    public static GestorClientes clientes = new GestorClientes();
-    public static GestorAdicionales adicionales = new GestorAdicionales();
-    public static GestorVentas ventas = new GestorVentas();
+    private GestorEmpleados empleados;
+    private GestorProyectos proyectos;
+    private GestorClientes clientes;
+    private GestorAdicionales adicionales;
+    private GestorVentas ventas;
+    private Empleado usuarioActual;
+    private boolean datosCargados;
 
-    public static Empleado usuarioActual;
+    public Sistema() {
+        descuentoContado = 0.05;
+        inicialMinContado = 0.20;
+        inicialMinHipotecario = 0.10;
+        inicialMinMivivienda = 0.075;
+        bonoBuenPagador = 25000;
+        valorMaximoMivivienda = 488800;
+        empleados = new GestorEmpleados();
+        proyectos = new GestorProyectos();
+        clientes = new GestorClientes();
+        adicionales = new GestorAdicionales();
+        ventas = new GestorVentas();
+        usuarioActual = null;
+        datosCargados = false;
+    }
 
-    private static boolean datosCargados = false;
+    public GestorEmpleados getEmpleados() { return empleados; }
+    public GestorProyectos getProyectos() { return proyectos; }
+    public GestorClientes getClientes() { return clientes; }
+    public GestorAdicionales getAdicionales() { return adicionales; }
+    public GestorVentas getVentas() { return ventas; }
+    public Empleado getUsuarioActual() { return usuarioActual; }
+    public void setUsuarioActual(Empleado usuarioActual) { this.usuarioActual = usuarioActual; }
 
-    public static void cargarDatosPrueba() {
+    public double getDescuentoContado() { return descuentoContado; }
+    public double getInicialMinContado() { return inicialMinContado; }
+    public double getInicialMinHipotecario() { return inicialMinHipotecario; }
+    public double getInicialMinMivivienda() { return inicialMinMivivienda; }
+    public double getBonoBuenPagador() { return bonoBuenPagador; }
+    public double getValorMaximoMivivienda() { return valorMaximoMivivienda; }
+
+    public void cargarDatosPrueba() {
         if (datosCargados) return;
         datosCargados = true;
 
         empleados.agregar(new Administrador("11111111", "Ana", "Torres", "admin", "admin123"));
         empleados.agregar(new AsesorInmobiliario("22222222", "Luis", "Ramos", "asesor", "asesor123"));
 
-        proyectos.agregarProyecto(new Proyecto("P01", "Condominio Los Álamos", "Av. Primavera 123", "Surco", "2", 15, null, null));
+        proyectos.agregarProyecto(new Proyecto("P01", "Condominio Los Álamos", "Av. Primavera 123", "Surco", 2, 15, null, null));
 
-        proyectos.agregarUnidad(new Flat("A-301", "A", 3, 70, 0, 2, "Interior", 4000, "flat", "Disponible"));
-        proyectos.agregarUnidad(new Flat("A-801", "A", 8, 85, 0, 3, "Exterior", 4200, "flat", "Disponible"));
-        proyectos.agregarUnidad(new Duplex("B-1203", "B", 12, 110, 25, 3, "Exterior", 4500, "duplex", "Disponible"));
-        proyectos.agregarUnidad(new Penthouse("B-1501", "B", 15, 150, 60, 4, "Exterior", 5200, "penthouse", "Disponible"));
+        proyectos.agregarUnidad(new Flat("A-301", "A", 3, 70, 0, 2, "Interior", 4000, "Disponible"));
+        proyectos.agregarUnidad(new Flat("A-801", "A", 8, 85, 0, 3, "Exterior", 4200, "Disponible"));
+        proyectos.agregarUnidad(new Duplex("B-1203", "B", 12, 110, 25, 3, "Exterior", 4500, "Disponible"));
+        proyectos.agregarUnidad(new Penthouse("B-1501", "B", 15, 150, 60, 4, "Exterior", 5200, "Disponible"));
 
-        clientes.agregar(new ClienteContado(DESCUENTO_CONTADO, INICIAL_MIN_CONTADO,
+        clientes.agregar(new ClienteContado(descuentoContado, inicialMinContado,
                 "70000001", "Carlos", "Pérez", "Soltero", "987654321", "carlos@mail.com", 25000, null));
-        clientes.agregar(new ClienteCreditoHipotecario(INICIAL_MIN_HIPOTECARIO,
+        clientes.agregar(new ClienteCreditoHipotecario(inicialMinHipotecario,
                 "70000002", "María", "López", "Casado", "912345678", "maria@mail.com", 12000,
                 new Conyugue("70000009", "Jorge", "Díaz", "999888777", "jorge@mail.com")));
-        clientes.agregar(new ClienteCreditoMivivienda(BONO_BUEN_PAGADOR, VALOR_MAXIMO_MIVIVIENDA, INICIAL_MIN_MIVIVIENDA,
+        clientes.agregar(new ClienteCreditoMivivienda(bonoBuenPagador, valorMaximoMivivienda, inicialMinMivivienda,
                 "70000003", "Rosa", "Quispe", "Soltero", "955443322", "rosa@mail.com", 6000, null));
 
         Adicional est = new Adicional("AD01", "Estacionamiento", 35000, 10, "P01");

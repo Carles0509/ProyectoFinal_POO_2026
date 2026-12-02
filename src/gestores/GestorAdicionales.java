@@ -3,6 +3,10 @@ package gestores;
 import ventas.Adicional;
 import ventas.Paquete;
 
+/**
+ *
+ * @author Luciano
+ */
 public class GestorAdicionales {
     private Adicional[] adicionales;
     private int cantidadAdicionales;

@@ -5,9 +5,11 @@ import java.time.LocalDate;
 import personas.AsesorInmobiliario;
 import personas.Cliente;
 
+/**
+ *
+ * @author Luciano
+ */
 public class Venta {
-    private static int contadorContratos = 1;
-
     private int numeroContrato;
     private Cliente cliente;
     private AsesorInmobiliario asesor;
@@ -24,9 +26,8 @@ public class Venta {
     private String[] historial;
     private int cantidadHistorial;
 
-    public Venta(Cliente cliente, UnidadesInmobiliarias unidad, double cuotaInicial, int numeroCuotas) {
-        this.numeroContrato = contadorContratos;
-        contadorContratos++;
+    public Venta(int numeroContrato, Cliente cliente, UnidadesInmobiliarias unidad, double cuotaInicial, int numeroCuotas) {
+        this.numeroContrato = numeroContrato;
         this.cliente = cliente;
         this.unidad = unidad;
         this.cuotaInicial = cuotaInicial;
@@ -42,8 +43,8 @@ public class Venta {
         cambiarEstado("Separada");
     }
 
-    public Venta(Cliente cliente, UnidadesInmobiliarias unidad, double cuotaInicial, int numeroCuotas, AsesorInmobiliario asesor) {
-        this(cliente, unidad, cuotaInicial, numeroCuotas);
+    public Venta(int numeroContrato, Cliente cliente, UnidadesInmobiliarias unidad, double cuotaInicial, int numeroCuotas, AsesorInmobiliario asesor) {
+        this(numeroContrato, cliente, unidad, cuotaInicial, numeroCuotas);
         this.asesor = asesor;
     }
 

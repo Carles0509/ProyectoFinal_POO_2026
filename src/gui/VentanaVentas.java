@@ -28,6 +28,10 @@ import ventas.Cuota;
 import ventas.ItemVendible;
 import ventas.Venta;
 
+/**
+ *
+ * @author Luciano
+ */
 public class VentanaVentas extends JFrame {
     private JComboBox<Cliente> cboCliente = new JComboBox<>();
     private JComboBox<String> cboUnidad = new JComboBox<>();
@@ -59,7 +63,10 @@ public class VentanaVentas extends JFrame {
     private DefaultTableModel modeloCronograma;
     private JTable tablaCronograma;
 
-    public VentanaVentas() {
+    private Sistema sistema;
+
+    public VentanaVentas(Sistema sistema) {
+        this.sistema = sistema;
         setTitle("Separación y Venta de Unidades");
         setSize(1200, 750);
         setLocationRelativeTo(null);
@@ -113,22 +120,12 @@ public class VentanaVentas extends JFrame {
         norte.add(botones, BorderLayout.SOUTH);
         add(norte, BorderLayout.NORTH);
 
-        modeloVentas = new DefaultTableModel(new String[]{"Contrato", "Cliente", "Unidad", "Modalidad", "Adicionales", "Copropietarios", "Precio total", "Inicial", "Cuotas", "Cuota mensual", "Estado"}, 0) {
-            @Override
-            public boolean isCellEditable(int fila, int columna) {
-                return false;
-            }
-        };
+        modeloVentas = new DefaultTableModel(new String[]{"Contrato", "Cliente", "Unidad", "Modalidad", "Adicionales", "Copropietarios", "Precio total", "Inicial", "Cuotas", "Cuota mensual", "Estado"}, 0);
         tablaVentas = new JTable(modeloVentas);
         JScrollPane scrollVentas = new JScrollPane(tablaVentas);
         scrollVentas.setBorder(BorderFactory.createTitledBorder("Ventas registradas"));
 
-        modeloCronograma = new DefaultTableModel(new String[]{"N° cuota", "Vencimiento", "Monto", "Estado"}, 0) {
-            @Override
-            public boolean isCellEditable(int fila, int columna) {
-                return false;
-            }
-        };
+        modeloCronograma = new DefaultTableModel(new String[]{"N° cuota", "Vencimiento", "Monto", "Estado"}, 0);
         tablaCronograma = new JTable(modeloCronograma);
         JScrollPane scrollCronograma = new JScrollPane(tablaCronograma);
         scrollCronograma.setBorder(BorderFactory.createTitledBorder("Cronograma de pagos de la venta seleccionada"));
@@ -159,29 +156,29 @@ public class VentanaVentas extends JFrame {
     private void cargarListas() {
         cboCliente.removeAllItems();
         cboCopropietario.removeAllItems();
-        for (int i = 0; i < Sistema.clientes.getCantidad(); i++) {
-            cboCliente.addItem(Sistema.clientes.obtener(i));
-            cboCopropietario.addItem(Sistema.clientes.obtener(i));
+        for (int i = 0; i < sistema.getClientes().getCantidad(); i++) {
+            cboCliente.addItem(sistema.getClientes().obtener(i));
+            cboCopropietario.addItem(sistema.getClientes().obtener(i));
         }
 
         cboUnidad.removeAllItems();
         int n = 0;
-        for (int i = 0; i < Sistema.proyectos.getCantidadUnidades(); i++) {
-            UnidadesInmobiliarias u = Sistema.proyectos.obtenerUnidad(i);
+        for (int i = 0; i < sistema.getProyectos().getCantidadUnidades(); i++) {
+            UnidadesInmobiliarias u = sistema.getProyectos().obtenerUnidad(i);
             if (u.getEstado().equalsIgnoreCase("Disponible")) {
                 unidadesCombo[n] = u;
                 n++;
-                cboUnidad.addItem(u.getCódigo() + " | Torre " + u.getTorre() + " | Piso " + u.getPiso() + " | " + u.getTipo()
+                cboUnidad.addItem(u.getCodigo() + " | Torre " + u.getTorre() + " | Piso " + u.getPiso() + " | " + u.getTipo()
                         + " | S/ " + String.format("%.2f", u.calcularPrecio()));
             }
         }
 
         modeloItems.clear();
-        for (int i = 0; i < Sistema.adicionales.getCantidadAdicionales(); i++) {
-            modeloItems.addElement(Sistema.adicionales.obtenerAdicional(i));
+        for (int i = 0; i < sistema.getAdicionales().getCantidadAdicionales(); i++) {
+            modeloItems.addElement(sistema.getAdicionales().obtenerAdicional(i));
         }
-        for (int i = 0; i < Sistema.adicionales.getCantidadPaquetes(); i++) {
-            modeloItems.addElement(Sistema.adicionales.obtenerPaquete(i));
+        for (int i = 0; i < sistema.getAdicionales().getCantidadPaquetes(); i++) {
+            modeloItems.addElement(sistema.getAdicionales().obtenerPaquete(i));
         }
     }
 
@@ -260,7 +257,7 @@ public class VentanaVentas extends JFrame {
         for (int i = 0; i < items.length; i++) {
             totalItems += items[i].getPrecio();
         }
-        double total = Sistema.ventas.calcularPrecioTotal(cliente, unidad, items, items.length);
+        double total = sistema.getVentas().calcularPrecioTotal(cliente, unidad, items, items.length);
         double minima = cliente.cuotaInicialMinima(total);
         int cuotas = (Integer) cboCuotas.getSelectedItem();
 
@@ -294,17 +291,17 @@ public class VentanaVentas extends JFrame {
         int cuotas = (Integer) cboCuotas.getSelectedItem();
         ItemVendible[] items = itemsSeleccionados();
 
-        String validacion = Sistema.ventas.validarVenta(cliente, unidad, items, items.length, inicial, cuotas);
+        String validacion = sistema.getVentas().validarVenta(cliente, unidad, items, items.length, inicial, cuotas);
         if (!validacion.isEmpty()) {
             error(validacion);
             return;
         }
 
         AsesorInmobiliario asesor = null;
-        if (Sistema.usuarioActual instanceof AsesorInmobiliario) {
-            asesor = (AsesorInmobiliario) Sistema.usuarioActual;
+        if (sistema.getUsuarioActual() instanceof AsesorInmobiliario) {
+            asesor = (AsesorInmobiliario) sistema.getUsuarioActual();
         }
-        Venta v = Sistema.ventas.registrarVenta(cliente, unidad, items, items.length,
+        Venta v = sistema.getVentas().registrarVenta(cliente, unidad, items, items.length,
                 copropietarios, cantidadCopropietarios, inicial, cuotas, asesor);
         if (v == null) {
             error("No hay espacio para más ventas");
@@ -323,11 +320,11 @@ public class VentanaVentas extends JFrame {
             error("Seleccione una venta de la tabla");
             return;
         }
-        Venta v = Sistema.ventas.obtener(fila);
+        Venta v = sistema.getVentas().obtener(fila);
         int opcion = JOptionPane.showConfirmDialog(this, "¿Desistir el contrato N° " + v.getNumeroContrato() + "?", "Confirmar", JOptionPane.YES_NO_OPTION);
         if (opcion != JOptionPane.YES_OPTION) return;
-        if (Sistema.ventas.desistir(v)) {
-            JOptionPane.showMessageDialog(this, "Venta desistida. La unidad " + v.getUnidad().getCódigo() + " vuelve a estar Disponible");
+        if (sistema.getVentas().desistir(v)) {
+            JOptionPane.showMessageDialog(this, "Venta desistida. La unidad " + v.getUnidad().getCodigo() + " vuelve a estar Disponible");
             cargarListas();
             actualizarTablaVentas();
         } else {
@@ -339,7 +336,7 @@ public class VentanaVentas extends JFrame {
         modeloCronograma.setRowCount(0);
         int fila = tablaVentas.getSelectedRow();
         if (fila == -1) return;
-        Cuota[] cronograma = Sistema.ventas.obtener(fila).getCronograma();
+        Cuota[] cronograma = sistema.getVentas().obtener(fila).getCronograma();
         if (cronograma == null) return;
         for (int i = 0; i < cronograma.length; i++) {
             Cuota c = cronograma[i];
@@ -357,11 +354,11 @@ public class VentanaVentas extends JFrame {
 
     private void actualizarTablaVentas() {
         modeloVentas.setRowCount(0);
-        for (int i = 0; i < Sistema.ventas.getCantidad(); i++) {
-            Venta v = Sistema.ventas.obtener(i);
+        for (int i = 0; i < sistema.getVentas().getCantidad(); i++) {
+            Venta v = sistema.getVentas().obtener(i);
             modeloVentas.addRow(new Object[]{
                 v.getNumeroContrato(), v.getCliente().getNombreCompleto(),
-                v.getUnidad().getCódigo() + " (Torre " + v.getUnidad().getTorre() + ")",
+                v.getUnidad().getCodigo() + " (Torre " + v.getUnidad().getTorre() + ")",
                 v.getCliente().getModalidad(), v.textoItems(), v.textoCopropietarios(),
                 String.format("%.2f", v.getPrecioTotal()), String.format("%.2f", v.getCuotaInicial()),
                 v.getNumeroCuotas(), String.format("%.2f", v.getCuotaMensual()), v.getEstado()
@@ -371,7 +368,8 @@ public class VentanaVentas extends JFrame {
     }
 
     public static void main(String[] args) {
-        Sistema.cargarDatosPrueba();
-        new VentanaVentas().setVisible(true);
+        Sistema sistema = new Sistema();
+        sistema.cargarDatosPrueba();
+        new VentanaVentas(sistema).setVisible(true);
     }
 }

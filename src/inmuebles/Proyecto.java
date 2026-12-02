@@ -13,17 +13,17 @@ import java.util.Date;
 public class Proyecto {
     protected String codigo;
     protected String nombreCondominio;
-    protected String dirección;
+    protected String direccion;
     protected String distrito;
-    protected String cantidadTorres;
+    protected int cantidadTorres;
     protected int cantidadPisos; 
     protected Date fechaEstimada;
     protected Date fechaEntrega;
 
-    public Proyecto(String codigo, String nombreCondominio, String dirección, String distrito, String cantidadTorres, int cantidadPisos, Date fechaEstimada, Date fechaEntrega) {
+    public Proyecto(String codigo, String nombreCondominio, String direccion, String distrito, int cantidadTorres, int cantidadPisos, Date fechaEstimada, Date fechaEntrega) {
         this.codigo = codigo;
         this.nombreCondominio = nombreCondominio;
-        this.dirección = dirección;
+        this.direccion = direccion;
         this.distrito = distrito;
         this.cantidadTorres = cantidadTorres;
         this.cantidadPisos = cantidadPisos;
@@ -43,11 +43,11 @@ public class Proyecto {
     public void setNombreCondominio(String nombreCondominio) {
         this.nombreCondominio = nombreCondominio;
     }
-    public String getDirección() {
-        return dirección;
+    public String getDireccion() {
+        return direccion;
     }
-    public void setDirección(String dirección) {
-        this.dirección = dirección;
+    public void setDireccion(String direccion) {
+        this.direccion = direccion;
     }
     public String getDistrito() {
         return distrito;
@@ -55,10 +55,10 @@ public class Proyecto {
     public void setDistrito(String distrito) {
         this.distrito = distrito;
     }
-    public String getCantidadTorres() {
+    public int getCantidadTorres() {
         return cantidadTorres;
     }
-    public void setCantidadTorres(String cantidadTorres) {
+    public void setCantidadTorres(int cantidadTorres) {
         this.cantidadTorres = cantidadTorres;
     }
     public int getCantidadPisos() {

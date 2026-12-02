@@ -3,6 +3,10 @@ package gestores;
 import inmuebles.Proyecto;
 import inmuebles.UnidadesInmobiliarias;
 
+/**
+ *
+ * @author Luciano
+ */
 public class GestorProyectos {
     private Proyecto[] proyectos;
     private int cantidadProyectos;
@@ -50,7 +54,7 @@ public class GestorProyectos {
 
     private int posicionUnidad(String codigo) {
         for (int i = 0; i < cantidadUnidades; i++) {
-            if (unidades[i].getCódigo().equalsIgnoreCase(codigo)) return i;
+            if (unidades[i].getCodigo().equalsIgnoreCase(codigo)) return i;
         }
         return -1;
     }
@@ -61,7 +65,7 @@ public class GestorProyectos {
     }
 
     public String agregarUnidad(UnidadesInmobiliarias u) {
-        if (posicionUnidad(u.getCódigo()) != -1) return "Ya existe una unidad con código " + u.getCódigo();
+        if (posicionUnidad(u.getCodigo()) != -1) return "Ya existe una unidad con código " + u.getCodigo();
         if (cantidadUnidades >= unidades.length) return "No hay espacio para más unidades";
         unidades[cantidadUnidades] = u;
         cantidadUnidades++;

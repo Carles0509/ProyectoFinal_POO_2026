@@ -8,8 +8,8 @@ package inmuebles;
  *
  * @author Carles
  */
-public class UnidadesInmobiliarias {
-    protected String código;
+public abstract class UnidadesInmobiliarias {
+    protected String codigo;
     protected String torre;
     protected int piso; 
     protected double areaTechadaM2;
@@ -17,11 +17,10 @@ public class UnidadesInmobiliarias {
     protected int numDormitorios; 
     protected String vista; 
     protected double precioBaseM2; 
-    protected String tipo;
     protected String estado;
 
-    public UnidadesInmobiliarias(String código, String torre, int piso, double areaTechadaM2, double areaLibreM2, int numDormitorios, String vista, double precioBaseM2, String tipo, String estado) {
-        this.código = código;
+    public UnidadesInmobiliarias(String codigo, String torre, int piso, double areaTechadaM2, double areaLibreM2, int numDormitorios, String vista, double precioBaseM2, String estado) {
+        this.codigo = codigo;
         this.torre = torre;
         this.piso = piso;
         this.areaTechadaM2 = areaTechadaM2;
@@ -29,15 +28,14 @@ public class UnidadesInmobiliarias {
         this.numDormitorios = numDormitorios;
         this.vista = vista;
         this.precioBaseM2 = precioBaseM2;
-        this.tipo = tipo;
         this.estado = estado;
     }
 
-    public String getCódigo() {
-        return código;
+    public String getCodigo() {
+        return codigo;
     }
-    public void setCódigo(String código) {
-        this.código = código;
+    public void setCodigo(String codigo) {
+        this.codigo = codigo;
     }
     public String getTorre() {
         return torre;
@@ -81,18 +79,14 @@ public class UnidadesInmobiliarias {
     public void setPrecioBaseM2(double precioBaseM2) {
         this.precioBaseM2 = precioBaseM2;
     }
-    public String getTipo() {
-        return tipo;
-    }
-    public void setTipo(String tipo) {
-        this.tipo = tipo;
-    }
     public String getEstado() {
         return estado;
     }
     public void setEstado(String estado) {
         this.estado = estado;
     }
+    
+    public abstract String getTipo();
     
     public double calcularPrecio(){
         return precioBaseM2*(areaLibreM2+areaTechadaM2);

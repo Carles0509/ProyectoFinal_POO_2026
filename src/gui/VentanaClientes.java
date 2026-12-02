@@ -23,6 +23,10 @@ import personas.ClienteCreditoHipotecario;
 import personas.ClienteCreditoMivivienda;
 import personas.Conyugue;
 
+/**
+ *
+ * @author Luciano
+ */
 public class VentanaClientes extends JFrame {
     private JTextField txtDni = new JTextField(12);
     private JTextField txtNombres = new JTextField(12);
@@ -48,7 +52,10 @@ public class VentanaClientes extends JFrame {
     private JTable tabla;
     private String dniSeleccionado = null;
 
-    public VentanaClientes() {
+    private Sistema sistema;
+
+    public VentanaClientes(Sistema sistema) {
+        this.sistema = sistema;
         setTitle("Gestión de Clientes");
         setSize(1000, 600);
         setLocationRelativeTo(null);
@@ -102,12 +109,7 @@ public class VentanaClientes extends JFrame {
         norte.add(botones, BorderLayout.SOUTH);
         add(norte, BorderLayout.NORTH);
 
-        modelo = new DefaultTableModel(new String[]{"DNI", "Nombres", "Apellidos", "Estado civil", "Cónyuge", "Teléfono", "Correo", "Ingreso", "Modalidad"}, 0) {
-            @Override
-            public boolean isCellEditable(int fila, int columna) {
-                return false;
-            }
-        };
+        modelo = new DefaultTableModel(new String[]{"DNI", "Nombres", "Apellidos", "Estado civil", "Cónyuge", "Teléfono", "Correo", "Ingreso", "Modalidad"}, 0);
         tabla = new JTable(modelo);
         add(new JScrollPane(tabla), BorderLayout.CENTER);
 
@@ -145,6 +147,19 @@ public class VentanaClientes extends JFrame {
         JOptionPane.showMessageDialog(this, mensaje, "Error", JOptionPane.ERROR_MESSAGE);
     }
 
+    private boolean esNumero(String texto, int cantidadDigitos) {
+        if (texto.length() != cantidadDigitos) {
+            return false;
+        }
+        for (int i = 0; i < texto.length(); i++) {
+            char c = texto.charAt(i);
+            if (c < '0' || c > '9') {
+                return false;
+            }
+        }
+        return true;
+    }
+
     private Cliente leerFormulario() {
         String dni = txtDni.getText().trim();
         String nombres = txtNombres.getText().trim();
@@ -157,11 +172,11 @@ public class VentanaClientes extends JFrame {
             error("Complete todos los campos obligatorios");
             return null;
         }
-        if (!dni.matches("\\d{8}")) {
+        if (!esNumero(dni, 8)) {
             error("El DNI debe tener 8 dígitos");
             return null;
         }
-        if (!telefono.matches("\\d{9}")) {
+        if (!esNumero(telefono, 9)) {
             error("El teléfono debe tener 9 dígitos");
             return null;
         }
@@ -190,7 +205,7 @@ public class VentanaClientes extends JFrame {
                 error("Ingrese DNI, nombres y apellidos del cónyuge");
                 return null;
             }
-            if (!dniC.matches("\\d{8}")) {
+            if (!esNumero(dniC, 8)) {
                 error("El DNI del cónyuge debe tener 8 dígitos");
                 return null;
             }
@@ -203,13 +218,13 @@ public class VentanaClientes extends JFrame {
 
         int modalidad = cboModalidad.getSelectedIndex();
         if (modalidad == 0) {
-            return new ClienteContado(Sistema.DESCUENTO_CONTADO, Sistema.INICIAL_MIN_CONTADO,
+            return new ClienteContado(sistema.getDescuentoContado(), sistema.getInicialMinContado(),
                     dni, nombres, apellidos, estadoCivil, telefono, correo, ingreso, conyuge);
         } else if (modalidad == 1) {
-            return new ClienteCreditoHipotecario(Sistema.INICIAL_MIN_HIPOTECARIO,
+            return new ClienteCreditoHipotecario(sistema.getInicialMinHipotecario(),
                     dni, nombres, apellidos, estadoCivil, telefono, correo, ingreso, conyuge);
         } else {
-            return new ClienteCreditoMivivienda(Sistema.BONO_BUEN_PAGADOR, Sistema.VALOR_MAXIMO_MIVIVIENDA, Sistema.INICIAL_MIN_MIVIVIENDA,
+            return new ClienteCreditoMivivienda(sistema.getBonoBuenPagador(), sistema.getValorMaximoMivivienda(), sistema.getInicialMinMivivienda(),
                     dni, nombres, apellidos, estadoCivil, telefono, correo, ingreso, conyuge);
         }
     }
@@ -217,7 +232,7 @@ public class VentanaClientes extends JFrame {
     private void registrar() {
         Cliente c = leerFormulario();
         if (c == null) return;
-        String resultado = Sistema.clientes.agregar(c);
+        String resultado = sistema.getClientes().agregar(c);
         if (!resultado.isEmpty()) {
             error(resultado);
             return;
@@ -234,11 +249,11 @@ public class VentanaClientes extends JFrame {
         }
         Cliente c = leerFormulario();
         if (c == null) return;
-        if (!c.getDni().equals(dniSeleccionado) && Sistema.ventas.clienteTieneVentas(dniSeleccionado)) {
+        if (!c.getDni().equals(dniSeleccionado) && sistema.getVentas().clienteTieneVentas(dniSeleccionado)) {
             error("No se puede cambiar el DNI de un cliente que ya tiene ventas");
             return;
         }
-        String resultado = Sistema.clientes.modificar(dniSeleccionado, c);
+        String resultado = sistema.getClientes().modificar(dniSeleccionado, c);
         if (!resultado.isEmpty()) {
             error(resultado);
             return;
@@ -253,13 +268,13 @@ public class VentanaClientes extends JFrame {
             error("Seleccione un cliente de la tabla");
             return;
         }
-        if (Sistema.ventas.clienteTieneVentas(dniSeleccionado)) {
+        if (sistema.getVentas().clienteTieneVentas(dniSeleccionado)) {
             error("No se puede eliminar: el cliente tiene ventas registradas");
             return;
         }
         int opcion = JOptionPane.showConfirmDialog(this, "¿Eliminar al cliente con DNI " + dniSeleccionado + "?", "Confirmar", JOptionPane.YES_NO_OPTION);
         if (opcion == JOptionPane.YES_OPTION) {
-            Sistema.clientes.eliminar(dniSeleccionado);
+            sistema.getClientes().eliminar(dniSeleccionado);
             JOptionPane.showMessageDialog(this, "Cliente eliminado");
             limpiar();
             actualizarTabla();
@@ -269,7 +284,7 @@ public class VentanaClientes extends JFrame {
     private void seleccionarFila() {
         int fila = tabla.getSelectedRow();
         if (fila == -1) return;
-        Cliente c = Sistema.clientes.obtener(fila);
+        Cliente c = sistema.getClientes().obtener(fila);
         dniSeleccionado = c.getDni();
         txtDni.setText(c.getDni());
         txtNombres.setText(c.getNombres());
@@ -313,8 +328,8 @@ public class VentanaClientes extends JFrame {
 
     private void actualizarTabla() {
         modelo.setRowCount(0);
-        for (int i = 0; i < Sistema.clientes.getCantidad(); i++) {
-            Cliente c = Sistema.clientes.obtener(i);
+        for (int i = 0; i < sistema.getClientes().getCantidad(); i++) {
+            Cliente c = sistema.getClientes().obtener(i);
             String conyuge = c.getConyugue() == null ? "-" : c.getConyugue().getNombres() + " " + c.getConyugue().getApellidos();
             modelo.addRow(new Object[]{
                 c.getDni(), c.getNombres(), c.getApellidos(), c.getEstadoCivil(), conyuge,
@@ -324,7 +339,8 @@ public class VentanaClientes extends JFrame {
     }
 
     public static void main(String[] args) {
-        Sistema.cargarDatosPrueba();
-        new VentanaClientes().setVisible(true);
+        Sistema sistema = new Sistema();
+        sistema.cargarDatosPrueba();
+        new VentanaClientes(sistema).setVisible(true);
     }
 }

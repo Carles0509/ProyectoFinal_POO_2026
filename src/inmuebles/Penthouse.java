@@ -9,8 +9,8 @@ package inmuebles;
  * @author Carles
  */
 public class Penthouse extends UnidadesInmobiliarias{
-    public Penthouse(String código, String torre, int piso, double areaTechadaM2, double areaLibreM2, int numDormitorios, String vista, double precioBaseM2, String tipo, String estado) {
-        super(código, torre, piso, areaTechadaM2, areaLibreM2, numDormitorios, vista, precioBaseM2, tipo, estado);
+    public Penthouse(String codigo, String torre, int piso, double areaTechadaM2, double areaLibreM2, int numDormitorios, String vista, double precioBaseM2, String estado) {
+        super(codigo, torre, piso, areaTechadaM2, areaLibreM2, numDormitorios, vista, precioBaseM2, estado);
     }
 
     @Override

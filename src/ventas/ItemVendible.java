@@ -1,5 +1,9 @@
 package ventas;
 
+/**
+ *
+ * @author Luciano
+ */
 public interface ItemVendible {
     String getCodigo();
     String getNombre();
