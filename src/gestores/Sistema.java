@@ -4,6 +4,7 @@ import inmuebles.Duplex;
 import inmuebles.Flat;
 import inmuebles.Penthouse;
 import inmuebles.Proyecto;
+import java.time.LocalDate;
 import personas.Administrador;
 import personas.AsesorInmobiliario;
 import personas.ClienteContado;
@@ -11,6 +12,7 @@ import personas.ClienteCreditoHipotecario;
 import personas.ClienteCreditoMivivienda;
 import personas.Conyugue;
 import personas.Empleado;
+import personas.IngenieroResidente;
 import ventas.Adicional;
 import ventas.Paquete;
 
@@ -72,12 +74,13 @@ public class Sistema {
         empleados.agregar(new Administrador("11111111", "Ana", "Torres", "admin", "admin123"));
         empleados.agregar(new AsesorInmobiliario("22222222", "Luis", "Ramos", "asesor", "asesor123"));
 
-        proyectos.agregarProyecto(new Proyecto("P01", "Condominio Los Álamos", "Av. Primavera 123", "Surco", 2, 15, null, null));
+        proyectos.agregarProyecto(new Proyecto("P01", "Condominio Los Álamos", "Av. Primavera 123", "Surco", 2, 15, LocalDate.of(2028, 6, 30), null));
+        empleados.agregar(new IngenieroResidente("CIP12345", proyectos.buscarProyecto("P01"), "33333333", "Pedro", "Rojas", "ingeniero", "ing123"));
 
-        proyectos.agregarUnidad(new Flat("A-301", "A", 3, 70, 0, 2, "Interior", 4000, "Disponible"));
-        proyectos.agregarUnidad(new Flat("A-801", "A", 8, 85, 0, 3, "Exterior", 4200, "Disponible"));
-        proyectos.agregarUnidad(new Duplex("B-1203", "B", 12, 110, 25, 3, "Exterior", 4500, "Disponible"));
-        proyectos.agregarUnidad(new Penthouse("B-1501", "B", 15, 150, 60, 4, "Exterior", 5200, "Disponible"));
+        proyectos.agregarUnidad(new Flat("A-301", "P01", "A", 3, 70, 0, 2, "Interior", 4000, "Disponible"));
+        proyectos.agregarUnidad(new Flat("A-801", "P01", "A", 8, 85, 0, 3, "Exterior", 4200, "Disponible"));
+        proyectos.agregarUnidad(new Duplex("B-1203", "P01", "B", 12, 110, 25, 3, "Exterior", 4500, "Disponible"));
+        proyectos.agregarUnidad(new Penthouse("B-1501", "P01", "B", 15, 150, 60, 4, "Exterior", 5200, "Disponible"));
 
         clientes.agregar(new ClienteContado(descuentoContado, inicialMinContado,
                 "70000001", "Carlos", "Pérez", "Soltero", "987654321", "carlos@mail.com", 25000, null));

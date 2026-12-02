@@ -9,9 +9,7 @@ import java.awt.event.MouseEvent;
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JComboBox;
-import javax.swing.JFrame;
 import javax.swing.JLabel;
-import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
@@ -27,7 +25,7 @@ import personas.Conyugue;
  *
  * @author Luciano
  */
-public class VentanaClientes extends JFrame {
+public class VentanaClientes extends VentanaBase {
     private JTextField txtDni = new JTextField(12);
     private JTextField txtNombres = new JTextField(12);
     private JTextField txtApellidos = new JTextField(12);
@@ -52,15 +50,8 @@ public class VentanaClientes extends JFrame {
     private JTable tabla;
     private String dniSeleccionado = null;
 
-    private Sistema sistema;
-
     public VentanaClientes(Sistema sistema) {
-        this.sistema = sistema;
-        setTitle("Gestión de Clientes");
-        setSize(1000, 600);
-        setLocationRelativeTo(null);
-        setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
-        setLayout(new BorderLayout(10, 10));
+        super("Gestión de Clientes", 1000, 600, sistema);
 
         JPanel datos = new JPanel(new GridLayout(8, 2, 5, 5));
         datos.setBorder(BorderFactory.createTitledBorder("Datos del cliente"));
@@ -143,23 +134,6 @@ public class VentanaClientes extends JFrame {
         txtCorreoConyuge.setEnabled(activo);
     }
 
-    private void error(String mensaje) {
-        JOptionPane.showMessageDialog(this, mensaje, "Error", JOptionPane.ERROR_MESSAGE);
-    }
-
-    private boolean esNumero(String texto, int cantidadDigitos) {
-        if (texto.length() != cantidadDigitos) {
-            return false;
-        }
-        for (int i = 0; i < texto.length(); i++) {
-            char c = texto.charAt(i);
-            if (c < '0' || c > '9') {
-                return false;
-            }
-        }
-        return true;
-    }
-
     private Cliente leerFormulario() {
         String dni = txtDni.getText().trim();
         String nombres = txtNombres.getText().trim();
@@ -169,30 +143,30 @@ public class VentanaClientes extends JFrame {
         String estadoCivil = (String) cboEstadoCivil.getSelectedItem();
 
         if (dni.isEmpty() || nombres.isEmpty() || apellidos.isEmpty() || telefono.isEmpty() || correo.isEmpty() || txtIngreso.getText().trim().isEmpty()) {
-            error("Complete todos los campos obligatorios");
+            mostrarError("Complete todos los campos obligatorios");
             return null;
         }
         if (!esNumero(dni, 8)) {
-            error("El DNI debe tener 8 dígitos");
+            mostrarError("El DNI debe tener 8 dígitos");
             return null;
         }
         if (!esNumero(telefono, 9)) {
-            error("El teléfono debe tener 9 dígitos");
+            mostrarError("El teléfono debe tener 9 dígitos");
             return null;
         }
         if (!correo.contains("@") || !correo.contains(".")) {
-            error("Ingrese un correo válido");
+            mostrarError("Ingrese un correo válido");
             return null;
         }
         double ingreso;
         try {
             ingreso = Double.parseDouble(txtIngreso.getText().trim());
         } catch (NumberFormatException ex) {
-            error("El ingreso mensual debe ser un número");
+            mostrarError("El ingreso mensual debe ser un número");
             return null;
         }
         if (ingreso <= 0) {
-            error("El ingreso mensual debe ser mayor a 0");
+            mostrarError("El ingreso mensual debe ser mayor a 0");
             return null;
         }
 
@@ -202,15 +176,15 @@ public class VentanaClientes extends JFrame {
             String nombresC = txtNombresConyuge.getText().trim();
             String apellidosC = txtApellidosConyuge.getText().trim();
             if (dniC.isEmpty() || nombresC.isEmpty() || apellidosC.isEmpty()) {
-                error("Ingrese DNI, nombres y apellidos del cónyuge");
+                mostrarError("Ingrese DNI, nombres y apellidos del cónyuge");
                 return null;
             }
             if (!esNumero(dniC, 8)) {
-                error("El DNI del cónyuge debe tener 8 dígitos");
+                mostrarError("El DNI del cónyuge debe tener 8 dígitos");
                 return null;
             }
             if (dniC.equals(dni)) {
-                error("El DNI del cónyuge no puede ser igual al del cliente");
+                mostrarError("El DNI del cónyuge no puede ser igual al del cliente");
                 return null;
             }
             conyuge = new Conyugue(dniC, nombresC, apellidosC, txtTelefonoConyuge.getText().trim(), txtCorreoConyuge.getText().trim());
@@ -234,48 +208,47 @@ public class VentanaClientes extends JFrame {
         if (c == null) return;
         String resultado = sistema.getClientes().agregar(c);
         if (!resultado.isEmpty()) {
-            error(resultado);
+            mostrarError(resultado);
             return;
         }
-        JOptionPane.showMessageDialog(this, "Cliente registrado correctamente");
+        mostrarMensaje("Cliente registrado correctamente");
         limpiar();
         actualizarTabla();
     }
 
     private void modificar() {
         if (dniSeleccionado == null) {
-            error("Seleccione un cliente de la tabla");
+            mostrarError("Seleccione un cliente de la tabla");
             return;
         }
         Cliente c = leerFormulario();
         if (c == null) return;
         if (!c.getDni().equals(dniSeleccionado) && sistema.getVentas().clienteTieneVentas(dniSeleccionado)) {
-            error("No se puede cambiar el DNI de un cliente que ya tiene ventas");
+            mostrarError("No se puede cambiar el DNI de un cliente que ya tiene ventas");
             return;
         }
         String resultado = sistema.getClientes().modificar(dniSeleccionado, c);
         if (!resultado.isEmpty()) {
-            error(resultado);
+            mostrarError(resultado);
             return;
         }
-        JOptionPane.showMessageDialog(this, "Cliente modificado correctamente");
+        mostrarMensaje("Cliente modificado correctamente");
         limpiar();
         actualizarTabla();
     }
 
     private void eliminar() {
         if (dniSeleccionado == null) {
-            error("Seleccione un cliente de la tabla");
+            mostrarError("Seleccione un cliente de la tabla");
             return;
         }
         if (sistema.getVentas().clienteTieneVentas(dniSeleccionado)) {
-            error("No se puede eliminar: el cliente tiene ventas registradas");
+            mostrarError("No se puede eliminar: el cliente tiene ventas registradas");
             return;
         }
-        int opcion = JOptionPane.showConfirmDialog(this, "¿Eliminar al cliente con DNI " + dniSeleccionado + "?", "Confirmar", JOptionPane.YES_NO_OPTION);
-        if (opcion == JOptionPane.YES_OPTION) {
+        if (confirmar("¿Eliminar al cliente con DNI " + dniSeleccionado + "?")) {
             sistema.getClientes().eliminar(dniSeleccionado);
-            JOptionPane.showMessageDialog(this, "Cliente eliminado");
+            mostrarMensaje("Cliente eliminado");
             limpiar();
             actualizarTabla();
         }

@@ -10,10 +10,8 @@ import javax.swing.BorderFactory;
 import javax.swing.DefaultListModel;
 import javax.swing.JButton;
 import javax.swing.JComboBox;
-import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JList;
-import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
@@ -27,7 +25,7 @@ import ventas.Paquete;
  *
  * @author Luciano
  */
-public class VentanaAdicionales extends JFrame {
+public class VentanaAdicionales extends VentanaBase {
     private JTextField txtCodigo = new JTextField(10);
     private JTextField txtNombre = new JTextField(10);
     private JTextField txtPrecio = new JTextField(10);
@@ -52,14 +50,8 @@ public class VentanaAdicionales extends JFrame {
     private DefaultTableModel modeloPq;
     private JTable tablaPq;
 
-    private Sistema sistema;
-
     public VentanaAdicionales(Sistema sistema) {
-        this.sistema = sistema;
-        setTitle("Gestión de Adicionales y Paquetes");
-        setSize(1000, 700);
-        setLocationRelativeTo(null);
-        setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+        super("Gestión de Adicionales y Paquetes", 1000, 700, sistema);
         setLayout(new GridLayout(2, 1, 10, 10));
 
         add(crearPanelAdicionales());
@@ -162,15 +154,11 @@ public class VentanaAdicionales extends JFrame {
         return panel;
     }
 
-    private void error(String mensaje) {
-        JOptionPane.showMessageDialog(this, mensaje, "Error", JOptionPane.ERROR_MESSAGE);
-    }
-
     private void mostrarResultado(String resultado, String exito) {
         if (resultado.isEmpty()) {
-            JOptionPane.showMessageDialog(this, exito);
+            mostrarMensaje(exito);
         } else {
-            error(resultado);
+            mostrarError(resultado);
         }
     }
 
@@ -178,11 +166,11 @@ public class VentanaAdicionales extends JFrame {
         String codigo = txtCodigo.getText().trim();
         String nombre = txtNombre.getText().trim();
         if (codigo.isEmpty() || nombre.isEmpty() || txtPrecio.getText().trim().isEmpty() || txtCantidad.getText().trim().isEmpty()) {
-            error("Complete todos los campos del adicional");
+            mostrarError("Complete todos los campos del adicional");
             return null;
         }
         if (cboProyecto.getSelectedItem() == null) {
-            error("Primero debe existir un proyecto registrado");
+            mostrarError("Primero debe existir un proyecto registrado");
             return null;
         }
         double precio;
@@ -191,11 +179,11 @@ public class VentanaAdicionales extends JFrame {
             precio = Double.parseDouble(txtPrecio.getText().trim());
             cantidad = Integer.parseInt(txtCantidad.getText().trim());
         } catch (NumberFormatException ex) {
-            error("Precio y cantidad deben ser números (la cantidad sin decimales)");
+            mostrarError("Precio y cantidad deben ser números (la cantidad sin decimales)");
             return null;
         }
         if (precio <= 0 || cantidad < 0) {
-            error("El precio debe ser mayor a 0 y la cantidad no puede ser negativa");
+            mostrarError("El precio debe ser mayor a 0 y la cantidad no puede ser negativa");
             return null;
         }
         return new Adicional(codigo, nombre, precio, cantidad, (String) cboProyecto.getSelectedItem());
@@ -227,11 +215,10 @@ public class VentanaAdicionales extends JFrame {
     private void eliminarAdicional() {
         String codigo = txtCodigo.getText().trim();
         if (codigo.isEmpty()) {
-            error("Seleccione un adicional de la tabla");
+            mostrarError("Seleccione un adicional de la tabla");
             return;
         }
-        int opcion = JOptionPane.showConfirmDialog(this, "¿Eliminar el adicional " + codigo + "?", "Confirmar", JOptionPane.YES_NO_OPTION);
-        if (opcion != JOptionPane.YES_OPTION) return;
+        if (!confirmar("¿Eliminar el adicional " + codigo + "?")) return;
         String resultado = sistema.getAdicionales().eliminarAdicional(codigo);
         mostrarResultado(resultado, "Adicional eliminado");
         if (resultado.isEmpty()) {
@@ -282,12 +269,12 @@ public class VentanaAdicionales extends JFrame {
         try {
             double precio = Double.parseDouble(txtPrecioPq.getText().trim());
             if (precio <= 0) {
-                error("El precio promocional debe ser mayor a 0");
+                mostrarError("El precio promocional debe ser mayor a 0");
                 return -1;
             }
             return precio;
         } catch (NumberFormatException ex) {
-            error("El precio promocional debe ser un número");
+            mostrarError("El precio promocional debe ser un número");
             return -1;
         }
     }
@@ -296,7 +283,7 @@ public class VentanaAdicionales extends JFrame {
         String codigo = txtCodigoPq.getText().trim();
         String nombre = txtNombrePq.getText().trim();
         if (codigo.isEmpty() || nombre.isEmpty()) {
-            error("Complete el código y el nombre del paquete");
+            mostrarError("Complete el código y el nombre del paquete");
             return;
         }
         double precio = leerPrecioPaquete();
@@ -314,7 +301,7 @@ public class VentanaAdicionales extends JFrame {
     private void modificarPaquete() {
         String codigo = txtCodigoPq.getText().trim();
         if (codigo.isEmpty()) {
-            error("Seleccione un paquete de la tabla");
+            mostrarError("Seleccione un paquete de la tabla");
             return;
         }
         double precio = leerPrecioPaquete();
@@ -330,11 +317,10 @@ public class VentanaAdicionales extends JFrame {
     private void eliminarPaquete() {
         String codigo = txtCodigoPq.getText().trim();
         if (codigo.isEmpty()) {
-            error("Seleccione un paquete de la tabla");
+            mostrarError("Seleccione un paquete de la tabla");
             return;
         }
-        int opcion = JOptionPane.showConfirmDialog(this, "¿Eliminar el paquete " + codigo + "?", "Confirmar", JOptionPane.YES_NO_OPTION);
-        if (opcion != JOptionPane.YES_OPTION) return;
+        if (!confirmar("¿Eliminar el paquete " + codigo + "?")) return;
         String resultado = sistema.getAdicionales().eliminarPaquete(codigo);
         mostrarResultado(resultado, "Paquete eliminado");
         if (resultado.isEmpty()) {

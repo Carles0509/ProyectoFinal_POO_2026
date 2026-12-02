@@ -11,10 +11,8 @@ import javax.swing.BorderFactory;
 import javax.swing.DefaultListModel;
 import javax.swing.JButton;
 import javax.swing.JComboBox;
-import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JList;
-import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
@@ -32,7 +30,7 @@ import ventas.Venta;
  *
  * @author Luciano
  */
-public class VentanaVentas extends JFrame {
+public class VentanaVentas extends VentanaBase {
     private JComboBox<Cliente> cboCliente = new JComboBox<>();
     private JComboBox<String> cboUnidad = new JComboBox<>();
     private UnidadesInmobiliarias[] unidadesCombo = new UnidadesInmobiliarias[500];
@@ -63,15 +61,8 @@ public class VentanaVentas extends JFrame {
     private DefaultTableModel modeloCronograma;
     private JTable tablaCronograma;
 
-    private Sistema sistema;
-
     public VentanaVentas(Sistema sistema) {
-        this.sistema = sistema;
-        setTitle("Separación y Venta de Unidades");
-        setSize(1200, 750);
-        setLocationRelativeTo(null);
-        setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
-        setLayout(new BorderLayout(10, 10));
+        super("Separación y Venta de Unidades", 1200, 750, sistema);
 
         for (int i = 1; i <= 24; i++) {
             cboCuotas.addItem(i);
@@ -168,7 +159,7 @@ public class VentanaVentas extends JFrame {
             if (u.getEstado().equalsIgnoreCase("Disponible")) {
                 unidadesCombo[n] = u;
                 n++;
-                cboUnidad.addItem(u.getCodigo() + " | Torre " + u.getTorre() + " | Piso " + u.getPiso() + " | " + u.getTipo()
+                cboUnidad.addItem(u.getCodigoProyecto() + " | " + u.getCodigo() + " | Torre " + u.getTorre() + " | Piso " + u.getPiso() + " | " + u.getTipo()
                         + " | S/ " + String.format("%.2f", u.calcularPrecio()));
             }
         }
@@ -197,26 +188,22 @@ public class VentanaVentas extends JFrame {
         return items;
     }
 
-    private void error(String mensaje) {
-        JOptionPane.showMessageDialog(this, mensaje, "Venta rechazada", JOptionPane.ERROR_MESSAGE);
-    }
-
     private void agregarCopropietario() {
         Cliente titular = (Cliente) cboCliente.getSelectedItem();
         Cliente c = (Cliente) cboCopropietario.getSelectedItem();
         if (c == null) return;
         if (titular != null && c.getDni().equals(titular.getDni())) {
-            error("El titular no puede ser copropietario");
+            mostrarError("El titular no puede ser copropietario");
             return;
         }
         for (int i = 0; i < cantidadCopropietarios; i++) {
             if (copropietarios[i].getDni().equals(c.getDni())) {
-                error("Ese cliente ya fue agregado como copropietario");
+                mostrarError("Ese cliente ya fue agregado como copropietario");
                 return;
             }
         }
         if (cantidadCopropietarios >= copropietarios.length) {
-            error("Máximo " + copropietarios.length + " copropietarios");
+            mostrarError("Máximo " + copropietarios.length + " copropietarios");
             return;
         }
         copropietarios[cantidadCopropietarios] = c;
@@ -247,7 +234,7 @@ public class VentanaVentas extends JFrame {
         Cliente cliente = (Cliente) cboCliente.getSelectedItem();
         UnidadesInmobiliarias unidad = unidadSeleccionada();
         if (cliente == null || unidad == null) {
-            error("Seleccione un cliente y una unidad");
+            mostrarError("Seleccione un cliente y una unidad");
             return;
         }
         ItemVendible[] items = itemsSeleccionados();
@@ -285,7 +272,7 @@ public class VentanaVentas extends JFrame {
         try {
             inicial = Double.parseDouble(txtCuotaInicial.getText().trim());
         } catch (NumberFormatException ex) {
-            error("Ingrese una cuota inicial válida");
+            mostrarError("Ingrese una cuota inicial válida");
             return;
         }
         int cuotas = (Integer) cboCuotas.getSelectedItem();
@@ -293,7 +280,7 @@ public class VentanaVentas extends JFrame {
 
         String validacion = sistema.getVentas().validarVenta(cliente, unidad, items, items.length, inicial, cuotas);
         if (!validacion.isEmpty()) {
-            error(validacion);
+            mostrarError(validacion);
             return;
         }
 
@@ -304,10 +291,10 @@ public class VentanaVentas extends JFrame {
         Venta v = sistema.getVentas().registrarVenta(cliente, unidad, items, items.length,
                 copropietarios, cantidadCopropietarios, inicial, cuotas, asesor);
         if (v == null) {
-            error("No hay espacio para más ventas");
+            mostrarError("No hay espacio para más ventas");
             return;
         }
-        JOptionPane.showMessageDialog(this, "Venta registrada en estado Separada.\nContrato N° " + v.getNumeroContrato()
+        mostrarMensaje("Venta registrada en estado Separada.\nContrato N° " + v.getNumeroContrato()
                 + "\nPrecio total: S/ " + String.format("%.2f", v.getPrecioTotal()));
         limpiar();
         cargarListas();
@@ -317,18 +304,17 @@ public class VentanaVentas extends JFrame {
     private void desistir() {
         int fila = tablaVentas.getSelectedRow();
         if (fila == -1) {
-            error("Seleccione una venta de la tabla");
+            mostrarError("Seleccione una venta de la tabla");
             return;
         }
         Venta v = sistema.getVentas().obtener(fila);
-        int opcion = JOptionPane.showConfirmDialog(this, "¿Desistir el contrato N° " + v.getNumeroContrato() + "?", "Confirmar", JOptionPane.YES_NO_OPTION);
-        if (opcion != JOptionPane.YES_OPTION) return;
+        if (!confirmar("¿Desistir el contrato N° " + v.getNumeroContrato() + "?")) return;
         if (sistema.getVentas().desistir(v)) {
-            JOptionPane.showMessageDialog(this, "Venta desistida. La unidad " + v.getUnidad().getCodigo() + " vuelve a estar Disponible");
+            mostrarMensaje("Venta desistida. La unidad " + v.getUnidad().getCodigo() + " vuelve a estar Disponible");
             cargarListas();
             actualizarTablaVentas();
         } else {
-            error("Una venta " + v.getEstado() + " ya no se puede modificar");
+            mostrarError("Una venta " + v.getEstado() + " ya no se puede modificar");
         }
     }
 

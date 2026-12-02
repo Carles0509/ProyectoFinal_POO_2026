@@ -9,22 +9,23 @@ package inmuebles;
  * @author Carles
  */
 public class Penthouse extends UnidadesInmobiliarias{
-    public Penthouse(String codigo, String torre, int piso, double areaTechadaM2, double areaLibreM2, int numDormitorios, String vista, double precioBaseM2, String estado) {
-        super(codigo, torre, piso, areaTechadaM2, areaLibreM2, numDormitorios, vista, precioBaseM2, estado);
+    public Penthouse(String codigo, String codigoProyecto, String torre, int piso, double areaTechadaM2, double areaLibreM2, int numDormitorios, String vista, double precioBaseM2, String estado) {
+        super(codigo, codigoProyecto, torre, piso, areaTechadaM2, areaLibreM2, numDormitorios, vista, precioBaseM2, estado);
     }
 
     @Override
     public double calcularPrecio() {
+        double precio = precioBaseM2*(areaLibreM2+areaTechadaM2);
         double recargoVista;
         if (vista.equalsIgnoreCase("interior")) {
-            recargoVista = 20;
+            recargoVista = 0.05;
         }else {
-            recargoVista = 50;
+            recargoVista = 0.10;
         }
         
-        double recargoAzotea = 100;
+        double recargoAzotea = 0.05;
         
-        return precioBaseM2*(areaLibreM2+areaTechadaM2)+recargoVista+recargoAzotea;
+        return precio + precio*recargoVista + precio*recargoAzotea;
     }
 
     @Override

@@ -4,7 +4,7 @@
  */
 package inmuebles;
 
-import java.util.Date;
+import java.time.LocalDate;
 
 /**
  *
@@ -17,10 +17,10 @@ public class Proyecto {
     protected String distrito;
     protected int cantidadTorres;
     protected int cantidadPisos; 
-    protected Date fechaEstimada;
-    protected Date fechaEntrega;
+    protected LocalDate fechaEstimada;
+    protected LocalDate fechaEntrega;
 
-    public Proyecto(String codigo, String nombreCondominio, String direccion, String distrito, int cantidadTorres, int cantidadPisos, Date fechaEstimada, Date fechaEntrega) {
+    public Proyecto(String codigo, String nombreCondominio, String direccion, String distrito, int cantidadTorres, int cantidadPisos, LocalDate fechaEstimada, LocalDate fechaEntrega) {
         this.codigo = codigo;
         this.nombreCondominio = nombreCondominio;
         this.direccion = direccion;
@@ -67,18 +67,21 @@ public class Proyecto {
     public void setCantidadPisos(int cantidadPisos) {
         this.cantidadPisos = cantidadPisos;
     }
-    public Date getFechaEstimada() {
+    public LocalDate getFechaEstimada() {
         return fechaEstimada;
     }
-    public void setFechaEstimada(Date fechaEstimada) {
+    public void setFechaEstimada(LocalDate fechaEstimada) {
         this.fechaEstimada = fechaEstimada;
     }
-    public Date getFechaEntrega() {
+    public LocalDate getFechaEntrega() {
         return fechaEntrega;
     }
-    public void setFechaEntrega(Date fechaEntrega) {
+    public void setFechaEntrega(LocalDate fechaEntrega) {
         this.fechaEntrega = fechaEntrega;
     }
     
-    
+    @Override
+    public String toString() {
+        return codigo + " - " + nombreCondominio;
+    }
 }

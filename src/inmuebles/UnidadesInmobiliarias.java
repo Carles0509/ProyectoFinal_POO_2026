@@ -10,6 +10,7 @@ package inmuebles;
  */
 public abstract class UnidadesInmobiliarias {
     protected String codigo;
+    protected String codigoProyecto;
     protected String torre;
     protected int piso; 
     protected double areaTechadaM2;
@@ -19,8 +20,9 @@ public abstract class UnidadesInmobiliarias {
     protected double precioBaseM2; 
     protected String estado;
 
-    public UnidadesInmobiliarias(String codigo, String torre, int piso, double areaTechadaM2, double areaLibreM2, int numDormitorios, String vista, double precioBaseM2, String estado) {
+    public UnidadesInmobiliarias(String codigo, String codigoProyecto, String torre, int piso, double areaTechadaM2, double areaLibreM2, int numDormitorios, String vista, double precioBaseM2, String estado) {
         this.codigo = codigo;
+        this.codigoProyecto = codigoProyecto;
         this.torre = torre;
         this.piso = piso;
         this.areaTechadaM2 = areaTechadaM2;
@@ -36,6 +38,12 @@ public abstract class UnidadesInmobiliarias {
     }
     public void setCodigo(String codigo) {
         this.codigo = codigo;
+    }
+    public String getCodigoProyecto() {
+        return codigoProyecto;
+    }
+    public void setCodigoProyecto(String codigoProyecto) {
+        this.codigoProyecto = codigoProyecto;
     }
     public String getTorre() {
         return torre;

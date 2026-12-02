@@ -9,8 +9,8 @@ package inmuebles;
  * @author Carles
  */
 public class Flat extends UnidadesInmobiliarias{
-    public Flat(String codigo, String torre, int piso, double areaTechadaM2, double areaLibreM2, int numDormitorios, String vista, double precioBaseM2, String estado) {
-        super(codigo, torre, piso, areaTechadaM2, areaLibreM2, numDormitorios, vista, precioBaseM2, estado);
+    public Flat(String codigo, String codigoProyecto, String torre, int piso, double areaTechadaM2, double areaLibreM2, int numDormitorios, String vista, double precioBaseM2, String estado) {
+        super(codigo, codigoProyecto, torre, piso, areaTechadaM2, areaLibreM2, numDormitorios, vista, precioBaseM2, estado);
     }
 
     @Override
