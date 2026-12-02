@@ -7,21 +7,22 @@ package obra;
 public class AvanceTorre {
     private String[] partidas;
     private double[] pesos;
-
     private String codigoProyecto;
     private String torre;
     private double[] porcentajes;
 
-    public AvanceTorre(String codigoProyecto, String torre, String[] partidas, double[] pesos) {
+    public AvanceTorre(String codigoProyecto, String torre) {
         this.codigoProyecto = codigoProyecto;
         this.torre = torre;
-        this.partidas = partidas;
-        this.pesos = pesos;
+        this.partidas = new String[]{"Estructuras", "Albañilería", "Instalaciones", "Acabados"};
+        this.pesos = new double[]{0.40, 0.25, 0.20, 0.15};
         this.porcentajes = new double[partidas.length];
     }
 
     public String getCodigoProyecto() { return codigoProyecto; }
     public String getTorre() { return torre; }
+    public String[] getPartidas() { return partidas; }
+    public double getPeso(int partida) { return pesos[partida]; }
 
     public double getPorcentaje(int partida) {
         return porcentajes[partida];

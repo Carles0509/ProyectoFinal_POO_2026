@@ -8,9 +8,6 @@ import ventas.Venta;
  * @author aestradaeew
  */
 public class EstadoCuenta {
-    private final double TASA_IGV = 0.18;
-    private final double PORCENTAJE_CONSTRUCCION = 0.50;
-
     private Venta venta;
     private LocalDate fechaCorte;
     private double capitalPagado;
@@ -20,6 +17,8 @@ public class EstadoCuenta {
     private double montoVencido;
     private double interesesPendientes;
     private double saldoFinalPorPagar;
+    private double tasaIgv;
+    private double porcentajeConstruccion;
 
     public EstadoCuenta(Venta venta, LocalDate fechaCorte, double capitalPagado, double interesesPagados,
                         int cuotasPagadas, int cuotasVencidas, double montoVencido,
@@ -33,6 +32,8 @@ public class EstadoCuenta {
         this.montoVencido = montoVencido;
         this.interesesPendientes = interesesPendientes;
         this.saldoFinalPorPagar = saldoFinalPorPagar;
+        this.tasaIgv = 0.18;
+        this.porcentajeConstruccion = 0.50;
     }
 
     public Venta getVenta() { return venta; }
@@ -50,15 +51,15 @@ public class EstadoCuenta {
     }
 
     public double getValorTerreno() {
-        return getPrecioTotal() * (1 - PORCENTAJE_CONSTRUCCION);
+        return getPrecioTotal() * (1 - porcentajeConstruccion);
     }
 
     public double getValorConstruccion() {
-        return getPrecioTotal() * PORCENTAJE_CONSTRUCCION;
+        return getPrecioTotal() * porcentajeConstruccion;
     }
 
     public double getIgv() {
-        return getValorConstruccion() - getValorConstruccion() / (1 + TASA_IGV);
+        return getValorConstruccion() - getValorConstruccion() / (1 + tasaIgv);
     }
 
     public double getTotalPagado() {

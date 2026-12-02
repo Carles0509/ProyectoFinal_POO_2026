@@ -25,10 +25,10 @@ import ventas.Venta;
  * @author aestradaeew
  */
 public class VistaTorrePiso extends VentanaBase {
-    private final Color COLOR_DISPONIBLE = new Color(120, 200, 120);
-    private final Color COLOR_SEPARADA = new Color(250, 210, 90);
-    private final Color COLOR_VENDIDA = new Color(235, 110, 100);
-    private final Color COLOR_ENTREGADA = new Color(110, 160, 230);
+    private Color colorDisponible = new Color(120, 200, 120);
+    private Color colorSeparada = new Color(250, 210, 90);
+    private Color colorVendida = new Color(235, 110, 100);
+    private Color colorEntregada = new Color(110, 160, 230);
 
     private JComboBox<Proyecto> cboProyecto = new JComboBox<>();
     private JButton btnActualizar = new JButton("Actualizar");
@@ -53,10 +53,10 @@ public class VistaTorrePiso extends VentanaBase {
 
         JPanel leyenda = new JPanel(new FlowLayout(FlowLayout.CENTER, 15, 5));
         leyenda.add(new JLabel("Leyenda:"));
-        leyenda.add(crearMuestra("Disponible", COLOR_DISPONIBLE));
-        leyenda.add(crearMuestra("Separada", COLOR_SEPARADA));
-        leyenda.add(crearMuestra("Vendida", COLOR_VENDIDA));
-        leyenda.add(crearMuestra("Entregada", COLOR_ENTREGADA));
+        leyenda.add(crearMuestra("Disponible", colorDisponible));
+        leyenda.add(crearMuestra("Separada", colorSeparada));
+        leyenda.add(crearMuestra("Vendida", colorVendida));
+        leyenda.add(crearMuestra("Entregada", colorEntregada));
         leyenda.add(new JLabel("(clic en una unidad para ver su detalle)"));
         add(leyenda, BorderLayout.SOUTH);
 
@@ -66,10 +66,10 @@ public class VistaTorrePiso extends VentanaBase {
     }
 
     private Color colorDeEstado(String estado) {
-        if (estado.equalsIgnoreCase("Disponible")) return COLOR_DISPONIBLE;
-        if (estado.equalsIgnoreCase("Separada")) return COLOR_SEPARADA;
-        if (estado.equalsIgnoreCase("Vendida")) return COLOR_VENDIDA;
-        if (estado.equalsIgnoreCase("Entregada")) return COLOR_ENTREGADA;
+        if (estado.equalsIgnoreCase("Disponible")) return colorDisponible;
+        if (estado.equalsIgnoreCase("Separada")) return colorSeparada;
+        if (estado.equalsIgnoreCase("Vendida")) return colorVendida;
+        if (estado.equalsIgnoreCase("Entregada")) return colorEntregada;
         return Color.LIGHT_GRAY;
     }
 

@@ -12,8 +12,6 @@ import ventas.Venta;
  * @author aestradaeew
  */
 public class GestorObra {
-    private final String[] partidas = {"Estructuras", "Albañilería", "Instalaciones", "Acabados"};
-    private final double[] pesos = {0.40, 0.25, 0.20, 0.15};
     private AvanceTorre[] avances;
     private int cantidadAvances;
     private IngenieroResidente[] ingenieros;
@@ -22,9 +20,6 @@ public class GestorObra {
     private ObservacionGarantia[] observaciones;
     private int cantidadObservaciones;
     private int siguienteObservacion;
-
-    public String[] getPartidas() { return partidas; }
-    public double[] getPesos() { return pesos; }
 
     public GestorObra() {
         avances = new AvanceTorre[200];
@@ -80,7 +75,7 @@ public class GestorObra {
     public AvanceTorre obtenerAvance(String codigoProyecto, String torre) {
         AvanceTorre a = buscarAvance(codigoProyecto, torre);
         if (a == null && cantidadAvances < avances.length) {
-            a = new AvanceTorre(codigoProyecto, torre, partidas, pesos);
+            a = new AvanceTorre(codigoProyecto, torre);
             avances[cantidadAvances] = a;
             cantidadAvances++;
         }

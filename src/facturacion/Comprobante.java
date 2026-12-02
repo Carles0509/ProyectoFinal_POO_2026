@@ -8,9 +8,6 @@ import ventas.Venta;
  * @author aestradaeew
  */
 public abstract class Comprobante {
-    protected final double TASA_IGV = 0.18;
-    protected final double PORCENTAJE_CONSTRUCCION = 0.50;
-
     protected int numero;
     protected LocalDate fecha;
     protected Venta venta;
@@ -18,6 +15,8 @@ public abstract class Comprobante {
     protected String concepto;
     protected double montoCapital;
     protected double interesMoratorio;
+    protected double tasaIgv;
+    protected double porcentajeConstruccion;
 
     public Comprobante(int numero, LocalDate fecha, Venta venta, String tipoPago, String concepto,
                        double montoCapital, double interesMoratorio) {
@@ -28,6 +27,8 @@ public abstract class Comprobante {
         this.concepto = concepto;
         this.montoCapital = montoCapital;
         this.interesMoratorio = interesMoratorio;
+        this.tasaIgv = 0.18;
+        this.porcentajeConstruccion = 0.50;
     }
 
     public int getNumero() { return numero; }
@@ -37,17 +38,19 @@ public abstract class Comprobante {
     public String getConcepto() { return concepto; }
     public double getMontoCapital() { return montoCapital; }
     public double getInteresMoratorio() { return interesMoratorio; }
+    public double getTasaIgv() { return tasaIgv; }
+    public double getPorcentajeConstruccion() { return porcentajeConstruccion; }
 
     public double getValorTerreno() {
-        return montoCapital * (1 - PORCENTAJE_CONSTRUCCION);
+        return montoCapital * (1 - porcentajeConstruccion);
     }
 
     public double getValorConstruccion() {
-        return montoCapital * PORCENTAJE_CONSTRUCCION;
+        return montoCapital * porcentajeConstruccion;
     }
 
     public double getBaseImponible() {
-        return getValorConstruccion() / (1 + TASA_IGV);
+        return getValorConstruccion() / (1 + tasaIgv);
     }
 
     public double getIgv() {

@@ -35,7 +35,8 @@ public class VentanaAvanceObra extends VentanaBase {
     private JTextField txtFecha = new JTextField(10);
 
     private JComboBox<String> cboTorre = new JComboBox<>();
-    private JComboBox<String> cboPartida = new JComboBox<>(sistema.getObra().getPartidas());
+    private AvanceTorre plantilla = new AvanceTorre("", "");
+    private JComboBox<String> cboPartida = new JComboBox<>(plantilla.getPartidas());
     private JTextField txtPorcentaje = new JTextField(6);
     private JButton btnRegistrarAvance = new JButton("Registrar avance");
     private JLabel lblAvanceTorre = new JLabel("Avance ponderado de la torre: 0.0%");
@@ -208,10 +209,10 @@ public class VentanaAvanceObra extends VentanaBase {
             return;
         }
         AvanceTorre a = obra.buscarAvance(codigoProyecto(), torre);
-        for (int i = 0; i < sistema.getObra().getPartidas().length; i++) {
+        for (int i = 0; i < plantilla.getPartidas().length; i++) {
             double valor = a == null ? 0 : a.getPorcentaje(i);
-            modeloPartidas.addRow(new Object[]{sistema.getObra().getPartidas()[i], porcentaje(sistema.getObra().getPesos()[i] * 100),
-                porcentaje(valor), porcentaje(valor * sistema.getObra().getPesos()[i])});
+            modeloPartidas.addRow(new Object[]{plantilla.getPartidas()[i], porcentaje(plantilla.getPeso(i) * 100),
+                porcentaje(valor), porcentaje(valor * plantilla.getPeso(i))});
         }
         lblAvanceTorre.setText("Avance ponderado de la torre: " + porcentaje(obra.avanceDeTorre(codigoProyecto(), torre)));
     }
@@ -223,7 +224,7 @@ public class VentanaAvanceObra extends VentanaBase {
             AvanceTorre a = obra.buscarAvance(codigoProyecto(), torres[i]);
             Object[] fila = new Object[6];
             fila[0] = torres[i];
-            for (int j = 0; j < sistema.getObra().getPartidas().length; j++) {
+            for (int j = 0; j < plantilla.getPartidas().length; j++) {
                 fila[j + 1] = porcentaje(a == null ? 0 : a.getPorcentaje(j));
             }
             fila[5] = porcentaje(a == null ? 0 : a.getAvancePonderado());
